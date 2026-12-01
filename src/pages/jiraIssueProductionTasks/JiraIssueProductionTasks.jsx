@@ -1,59 +1,32 @@
 import React, { useEffect } from 'react';
-
+import { useParams } from "react-router-dom";
 //Hooks
 import useEntity from '../../hooks/useEntity';
 
 // Comp
-import PowerTable from '../../components/powerTable/powerTable';
+import BaseEntityDashboard from '../../components/dashboard/BaseEntityDashboard';
+import JiraIssueProductionTaskPage from './JiraIssueProductionTaskPage';
 
 const entityName = 'JiraIssueProductionTasks';
+const basePath = "/jiraissueproductiontasks";
 const endpoint = '/jira_issue_production_tasks/';
 
-const selected = null;
-const onSelected = (val) => {
-    console.log(val)
-}
-
-const selectedItems = [];
-const onSelectItems = (val) => {
-    console.log(val);
-}
-
-const JiraIssueProductionTasks = () => {
-    const entity = useEntity({ entityName, endpoint });
-    useEffect(() => {
-        entity.refresh();
-    }, []);
+const Dashboard = () => {
+    const { id, tab } = useParams();
+    //tutaj useQueryContext...czy jakos tak i mam query
+    const query = {};
+    const entity = useEntity({ entityName, endpoint, initialId : id ? Number(id) : null, query: {...query} });
+    
     return (
-        <PowerTable
+        <BaseEntityDashboard
+            renderPage={(props) => <JiraIssueProductionTaskPage entity={entity} entityName={entityName} {...props} />}
+            entity={entity}
             entityName={entityName}
-            width={window.innerWidth}
-            height={window.innerHeight - 90}
-            loading={entity.loading}
-            data={entity.rows}
-            columnSchema={entity.schema.columns}
-
-            addFormSchema={null}
-            bulkEditFormSchema={entity.schema.bulkEditForm}
-            importSchema={null}
-
-            onRefresh={entity.refresh}
-            onPost={null}
-            onEdit={entity.updateField}
-            onUpload={null}
-            onBulkEdit={entity.updateMany}
-            onDelete={entity.remove}
-            onBulkDelete={entity.removeMany}
-
-            error={entity.error}
-            clearError={entity.clearError}
-
-            selected={selected}
-            onSelect={onSelected}
-            selectedItems={selectedItems}
-            onSelectItems={onSelectItems}
+            basePath={basePath}
+            listProps={{rowHeight: 120}}
+            refreshId={true}
         />
     );
 };
 
-export default JiraIssueProductionTasks;
+export default Dashboard;

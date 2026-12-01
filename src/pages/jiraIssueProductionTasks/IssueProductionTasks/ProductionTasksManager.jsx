@@ -29,8 +29,6 @@ const ProductionTasksManager = ({ issue = {}, product_order = {}, rwd }) => {
         },
     });
 
-    console.log(entity.schema);
-
     const columns = entity?.schema?.columns;
 
     const processedSchema = schemaDto({ schema: entity?.schema });

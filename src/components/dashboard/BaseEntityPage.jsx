@@ -1,12 +1,18 @@
 // components/dashboard/BaseEntityPage.jsx
 import React, { useMemo, useEffect } from 'react';
-import { Box, Tabs, Tab, IconButton, Typography } from '@mui/material';
+
+import { Box, Tabs, Tab, IconButton, Typography, Tooltip } from '@mui/material';
+
 import CloseIcon from '@mui/icons-material/Close';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
+
 import { useAuth } from '../../context/AuthContext';
 import { useRwd } from '../../context/RwdContext';
 import BoardControl from '../common/BoardControl';
 
 import { getPageHeader } from './getPageHeader';
+import { useDashboard } from '../../context/DashboardContext';
 
 const DEFAULT_TABS = [
   {
@@ -48,6 +54,7 @@ const BaseEntityPage = ({
   board = true
 }) => {
   const rwd = useRwd();
+  const { fullscreen, toggleFullscreen } = useDashboard(entityName);
 
   if (!tabs.length) {
     return (
@@ -110,15 +117,32 @@ const BaseEntityPage = ({
             <IconButton size="small" disabled={!prevId} onClick={goPrev}>
               ‹
             </IconButton>
+
             <IconButton size="small" disabled={!nextId} onClick={goNext}>
               ›
             </IconButton>
           </>
         )}
 
-        <IconButton size="small" onClick={handleClose}>
-          <CloseIcon fontSize="small" />
-        </IconButton>
+        <Tooltip title={fullscreen ? 'Widok dzielony' : 'Maksymalizuj stronę'}>
+          <IconButton
+            size="small"
+            onClick={toggleFullscreen}
+            color={fullscreen ? 'primary' : 'default'}
+            aria-label={fullscreen ? 'Widok dzielony' : 'Maksymalizuj stronę'}
+          >
+            {fullscreen
+              ? <FullscreenExitIcon fontSize="small" />
+              : <FullscreenIcon fontSize="small" />
+            }
+          </IconButton>
+        </Tooltip>
+
+        <Tooltip title="Zamknij stronę">
+          <IconButton size="small" onClick={handleClose}>
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        </Tooltip>
       </Box>
 
       {/* TABS */}

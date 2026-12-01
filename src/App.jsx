@@ -123,8 +123,11 @@ const App = () => (
         <Route path="jiraissueoperationlog/:id" element={<JiraIssueOperationLog />} />
         <Route path="jiraissueoperationlog" element={<JiraIssueOperationLog />} />
        
-        <Route path="jiraissueproductionoutputlog" element={<JiraIssueProductionOutputLog />} />
+        <Route path="jiraissueproductiontasks/:id/:tab" element={<JiraIssueProductionTasks />} />
+        <Route path="jiraissueproductiontasks/:id" element={<JiraIssueProductionTasks />} />
         <Route path="jiraissueproductiontasks" element={<JiraIssueProductionTasks />} />
+
+        <Route path="jiraissueproductionoutputlog" element={<JiraIssueProductionOutputLog />} />
         <Route path="deptcosts" element={<Costs />} />
         <Route path="departmentscostsraw" element={<DepartmentsCostsRaw />} />
         <Route path="departmentscosts" element={<DepartmentsCosts />} />

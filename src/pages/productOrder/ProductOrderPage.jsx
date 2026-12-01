@@ -11,6 +11,7 @@ import ProductOrderReturnShift from './ProductOrderReturnShift';
 import ProductOrderShifts from './ProductOrderShifts';
 import ProductOrderDocuments from './ProductOrderDocuments';
 import ProductionTasksManager from '../jiraIssueProductionTasks/IssueProductionTasks/ProductionTasksManager';
+import ProductOrderPricing from './Pricing/ProductOrderPricing';
 
 const ProductOrderPage = ({
   entityName,
@@ -31,6 +32,12 @@ const ProductOrderPage = ({
       label: 'Edycja',
       pageKey: 'product_order', // klucz z rejestru stron
       component: <ProductOrderDetails id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
+    },
+    {
+      key: 'pricing',
+      label: 'Wycena',
+      pageKey: 'product_order.pricing', // klucz z rejestru stron
+      component: <ProductOrderPricing id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
     },
     {
       key: 'design',

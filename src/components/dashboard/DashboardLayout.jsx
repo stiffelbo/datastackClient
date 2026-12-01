@@ -36,8 +36,8 @@ const DashboardLayout = ({
   const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
 
   const isDashboard = mode === 'dashboard';
-  const isListOnly = mode === 'listonly';
-  const isSinglePage = mode === 'singlepage';
+  const isListOnly = mode === 'listonly' || mode === 'list-only';
+  const isSinglePage = mode === 'singlepage' || mode === 'single-page';
 
   const showLeftPanel = isDashboard || isListOnly;
   const showRightPanel = isDashboard ? !!showRight : isSinglePage;
@@ -130,7 +130,7 @@ const DashboardLayout = ({
   };
 
   const renderEntityFilters = () => {
-    if(!isDashboard) return;
+    if (!isDashboard) return;
     return (
       <Box
         sx={{

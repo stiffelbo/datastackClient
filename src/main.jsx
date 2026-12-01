@@ -11,6 +11,7 @@ import { NavProvider } from './context/NavContext';
 import { RwdProvider } from './context/RwdContext';
 import { DashboardProvider } from './context/DashboardContext';
 import { EntityProvider } from './context/EntityContext';
+import { QueryProvider } from './context/QueryContext';
 
 const root = createRoot(document.getElementById('root'));
 
@@ -20,14 +21,16 @@ root.render(
   <BrowserRouter basename={basename} >
     <RwdProvider>
       <AuthProvider>
-        <EntityProvider>
-          <NavProvider>
-            <DashboardProvider>
-              <App />
-              <ToastContainer position="bottom-right" autoClose={3000} />
-            </DashboardProvider>
-          </NavProvider>
-        </EntityProvider>
+        <QueryProvider>
+          <EntityProvider>
+            <NavProvider>
+              <DashboardProvider>
+                <App />
+                <ToastContainer position="bottom-right" autoClose={3000} />
+              </DashboardProvider>
+            </NavProvider>
+          </EntityProvider>
+        </QueryProvider>
       </AuthProvider>
     </RwdProvider>
   </BrowserRouter>

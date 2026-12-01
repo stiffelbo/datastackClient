@@ -1,9 +1,7 @@
-// components/dashboard/BaseEntityDashboard.jsx
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 
-//Mui
-import { Alert, Box, Typography, LinearProgress } from '@mui/material';
+import { Alert, Box, Typography } from '@mui/material';
 
 import { useRwd } from '../../context/RwdContext';
 import { useDashboard } from '../../context/DashboardContext';
@@ -11,14 +9,13 @@ import { useDashboard } from '../../context/DashboardContext';
 import PowerTable from '../../components/powerTable/powerTable';
 import DashboardLayout from './DashboardLayout';
 
-
-//modes: dashboard (lista + strona), list-only (tylko lista, bez synchronizacji z URL i bez zaznaczania wierszy), single-page (tylko strona, bez listy, synchronizacja tabów)
+// modes: dashboard, list-only, single-page
 
 const BaseEntityDashboard = ({
   entityName,
   entity,
-  renderPage,   // <EmployeePage entity={entity} />
-  basePath,// np. "/employees"
+  renderPage,
+  basePath,
   listProps = {},
   refreshId = false,
   mode = 'dashboard',
@@ -26,7 +23,7 @@ const BaseEntityDashboard = ({
 }) => {
   const { width, height } = useRwd();
   const dashboard = useDashboard(entityName);
-  const { currentId, setCurrentId, tab, setTab } = dashboard;
+  const { currentId, setCurrentId, tab, setTab, fullscreen } = dashboard;
 
   const rows = useMemo(() => entity?.rows || [], [entity?.rows]);
   const schema = entity?.schema || {};
@@ -52,18 +49,21 @@ const BaseEntityDashboard = ({
   }, []);
 
   const selectedRow =
-    currentId != null ? rows.find((r) => +r.id === +currentId) : null;
+    currentId != null ? rows.find(r => +r.id === +currentId) : null;
 
   const showRight = !!selectedRow;
 
-  // --- URL sync ---
+  const layoutMode =
+    mode === 'dashboard' && fullscreen && showRight
+      ? 'single-page'
+      : mode;
+
+  // --- URL SYNC ---
   const { id: urlId, tab: urlTab } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const initializedRef = useRef(false);
 
-
-  // 1) Na pierwsze wejście – zaciągamy id/tab z URL do stanu dashboardu
   useEffect(() => {
     if (initializedRef.current) return;
     initializedRef.current = true;
@@ -71,27 +71,27 @@ const BaseEntityDashboard = ({
     if (urlId) {
       setCurrentId(Number(urlId));
     }
+
     if (urlTab) {
       setTab(urlTab);
     }
   }, [urlId, urlTab, setCurrentId, setTab]);
 
   useEffect(() => {
-    if (refreshId) {
+    if (refreshId && currentId != null) {
       if (typeof entity.getOne === 'function') {
         entity.getOne(currentId);
       }
     }
   }, [currentId]);
 
-  // 2) Na zmiany stanu dashboardu – aktualizujemy URL
   useEffect(() => {
     const base = basePath || `/${entityName.toLowerCase()}`;
-
-    const segments = [base.replace(/\/+$/, '')]; // bez trailing slash
+    const segments = [base.replace(/\/+$/, '')];
 
     if (currentId != null) {
       segments.push(String(currentId));
+
       if (tab) {
         segments.push(tab);
       }
@@ -104,8 +104,8 @@ const BaseEntityDashboard = ({
     }
   }, [basePath, entityName, currentId, tab, location.pathname, navigate]);
 
-  if(!entity.loading && !entity.allowed){
-    return <Alert severity='error'>Brak Dostępu</Alert>
+  if (!entity.loading && !entity.allowed) {
+    return <Alert severity="error">Brak Dostępu</Alert>;
   }
 
   // --- LISTA ---
@@ -146,7 +146,7 @@ const BaseEntityDashboard = ({
   let pageContent = null;
 
   if (showRight) {
-    if (renderPage && typeof renderPage === 'function') {
+    if (typeof renderPage === 'function') {
       pageContent = renderPage({
         id: currentId,
         row: selectedRow,
@@ -175,8 +175,8 @@ const BaseEntityDashboard = ({
       initialLeftRatio={0.4}
       minLeftRatio={0.2}
       maxLeftRatio={0.8}
-      onResizeEnd={(ratio) => {/* na razie nic */}}
-      mode={mode}
+      onResizeEnd={(ratio) => {}}
+      mode={layoutMode}
       manual={manual}
       entity={entity}
     />
