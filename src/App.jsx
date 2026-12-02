@@ -73,7 +73,6 @@ import Sys from './pages/sys/Sys';
 import CostsParser from './pages/costsParser/CostsParser';
 
 //DevOnly
-import JiraIssueSingle from './pages/jiraIssue/JiraIssueSingle';
 import ToolsTypes from './pages/toolsTypes/ToolsTypes';
 import Production from './pages/production/Production';
 import Board from './pages/board/Board';
@@ -165,10 +164,6 @@ const App = () => (
         <Route path="jiraissue/:id/:tab" element={<JiraIssue />} />
         <Route path="jiraissue/:id" element={<JiraIssue />} />
         <Route path="jiraissue" element={<JiraIssue />} />    
-
-        <Route path="jiraissuesingle/:id/:tab" element={<JiraIssueSingle />} />
-        <Route path="jiraissuesingle/:id" element={<JiraIssueSingle />} />
-        <Route path="jiraissuesingle" element={<JiraIssueSingle />} />
   
         <Route path="contractor/:id/:tab" element={<Contractor />} />
         <Route path="contractor/:id" element={<Contractor />} />

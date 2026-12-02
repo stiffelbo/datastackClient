@@ -1,30 +1,72 @@
 import type { Config, Item, Level, Node, Id, Filters } from './types';
 export const levels: Level[] = ['group', 'subgroup', 'metaGroup'];
+
+export const compareOrdered = (a: string, b: string, order: string[] = []): number => {
+    const indexA = order.indexOf(a);
+    const indexB = order.indexOf(b);
+
+    const rankA = indexA < 0 ? Number.MAX_SAFE_INTEGER : indexA;
+    const rankB = indexB < 0 ? Number.MAX_SAFE_INTEGER : indexB;
+
+    return rankA - rankB || a.localeCompare(b, 'en');
+};
+
+export const sortItems = (items: Item[], config: Config = {}): Item[] => {
+    return [...items].sort((a, b) => {
+        for (const level of levels) {
+            const result = compareOrdered(a[level] ?? '', b[level] ?? '', config[level]?.order);
+
+            if (result !== 0) return result;
+        }
+
+        return compareOrdered(a.code, b.code, config.item?.order);
+    });
+};
+
 export const buildTemplate = (items: Item[], config: Config = {}): Node[] => {
+
     const visit = (rows: Item[], depth: number): Node[] => {
-        if (depth === levels.length) return rows.map(item => {
-            return { type: 'item', key: `item:${typeof item.id}:${item.id}`, item, renderer: item.renderer ?? config.item?.renderer ?? 'default' };
-        });
+
+        if (depth === levels.length) {
+            return rows.map(item => {
+                return {
+                    type: 'item',
+                    key: `item:${typeof item.id}:${item.id}`,
+                    item,
+                    renderer: item.renderer ?? config.item?.renderer ?? 'default',
+                };
+            });
+        }
+
         const level = levels[depth];
         const settings = config[level] ?? {};
         const buckets = new Map<string, Item[]>();
+
         for (const item of rows) {
             const value = item[level] ?? '';
             const bucket = buckets.get(value) ?? [];
+
             bucket.push(item);
             buckets.set(value, bucket);
         }
-        const rank = (value: string) => {
-            const index = settings.order?.indexOf(value) ?? -1;
-            return index < 0 ? Number.MAX_SAFE_INTEGER : index;
-        };
-        return [...buckets.entries()].sort(([a], [b]) => rank(a) - rank(b)).flatMap(([value, bucket]): Node[] => {
+
+        return [...buckets.entries()].flatMap(([value, bucket]): Node[] => {
+
             const children = visit(bucket, depth + 1);
+
             if (!value) return children;
-            return [{ type: level, key: `${level}:${value}`, label: settings.showLabel === false ? '' : settings.labels?.[value] ?? value, layout: config[levels[depth + 1]]?.layout ?? config.item?.layout ?? 'wrap', children }];
+
+            return [{
+                type: level,
+                key: `${level}:${value}`,
+                label: settings.showLabel === false ? '' : settings.labels?.[value] ?? value,
+                layout: config[levels[depth + 1]]?.layout ?? config.item?.layout ?? 'wrap',
+                children,
+            }];
         });
     };
-    return visit(items, 0);
+
+    return visit(sortItems(items, config), 0);
 };
 export const validateItems = (items: Item[]) => {
     const ids = new Set();

@@ -12,6 +12,7 @@ import {
 } from "@mui/material";
 
 import { createRenderInput } from "../../../components/common/RenderInput";
+import FormActionsBar from "../../../components/common/FormActionsBar";
 
 const grid = columns => ({
     display: "grid",
@@ -39,14 +40,21 @@ const ProductOrderPricingForm = ({form}) => {
     const renderInput = createRenderInput(form, {mb: 1});
 
     return <Box>
+        {renderInput('price_list_id')}
         {renderInput('content_code')}
         {renderInput('design_price')}
         {renderInput('setup_price')}
         {renderInput('unit_price')}
+        {renderInput('unit_discount')}
         {renderInput('price_remarks')}
         {renderInput('ro_nr')}
         {renderInput('invoice_number')}
+        {renderInput('currency')}
         {renderInput('qty_invoiced')}
+        {renderInput('pricing')}
+        <FormActionsBar 
+            onSubmit={form.submit}
+        />
     </Box>
 }
 

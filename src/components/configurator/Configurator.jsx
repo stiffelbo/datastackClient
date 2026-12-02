@@ -66,7 +66,7 @@ const Configurator = ({ configurator, renderers = {}, sx }) => {
             gap: settings.gap ?? 0.5,
         };
 
-        if (!node.label) {
+        if (!node.label || stats.total === 1) {
             return (
                 <Box key={key} sx={bodyStyles}>
                     {node.children.map(child => renderNode(child, nextPath))}

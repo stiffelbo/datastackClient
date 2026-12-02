@@ -1,11 +1,16 @@
 import { useState } from 'react';
 import type { Content, Id, Options, Filters, Level } from './types';
 import { buildContent, decodeContent, defaultCodec } from './configuratorCodec';
-import { buildTemplate, validateItems, defaultFilters, filterItems, getFilterOptions, resolveSelectionBlocking, resolveExclusiveBlocking, validateExclusiveContent, levels } from './configuratorUtils.ts';
+import { buildTemplate, sortItems, validateItems, defaultFilters, filterItems, getFilterOptions, resolveSelectionBlocking, resolveExclusiveBlocking, validateExclusiveContent, levels } from './configuratorUtils.ts';
 const useConfigurator = ({ items, config = {}, initialContent = [], codec = defaultCodec, blocking, sortSelection }: Options) => {
     validateItems(items);
     const [codes, setCodes] = useState<string[]>(() => decodeContent(initialContent, codec));
-    const content = buildContent(codes, items, codec, sortSelection);
+    const content = buildContent(
+        codes,
+        items,
+        codec,
+        sortSelection ?? (selected => sortItems(selected, config))
+    );
     const [filters, setFilters] = useState<Filters>({ ...defaultFilters });
     const visibleItems = filterItems(items, filters, codes, config);
     const template = buildTemplate(visibleItems, config);

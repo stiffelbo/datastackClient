@@ -7,10 +7,27 @@ export const decodeContent = (content: string | string[] | Content, codec: Codec
     if (typeof content === 'string') return [...new Set(codec.decode(content).filter(Boolean))];
     return [...new Set(Array.isArray(content) ? content : content.codes)];
 };
-export const buildContent = (codes: string[], items: Item[], codec: Codec, sortSelection?: (items: Item[]) => Item[]): Content => {
+export const buildContent = (
+    codes: string[],
+    items: Item[],
+    codec: Codec,
+    sortSelection?: (items: Item[]) => Item[]
+): Content => {
+
     const selected = items.filter(item => codes.includes(item.code));
     const ordered = sortSelection ? sortSelection([...selected]) : selected;
-    const unresolved = codes.filter(code => !items.some(item => item.code === code));
+
+    const unresolved = codes
+        .filter(code => !items.some(item => item.code === code))
+        .sort((a, b) => a.localeCompare(b, 'en'));
+
     const allCodes = [...ordered.map(item => item.code), ...unresolved];
-    return { code: codec.encode(allCodes), codes: allCodes, ids: ordered.map(item => item.id), items: ordered, unresolved };
+
+    return {
+        code: codec.encode(allCodes),
+        codes: allCodes,
+        ids: ordered.map(item => item.id),
+        items: ordered,
+        unresolved,
+    };
 };

@@ -27,9 +27,7 @@ const PricingContextForm = ({
         { name: 'quantity', label: 'Nakład' },
         { name: 'diameter', label: 'Średnica [mm]' },
         { name: 'realizationNo', label: 'Nr realizacji' },
-        { name: 'designPrice', label: 'Design' },
-        { name: 'manualDiscount', label: 'Rabat %' },
-        { name: 'conversionRate', label: 'Kurs waluty' },
+        { name: 'manualDiscount', label: 'Rabat jedn. dodatkowy' },
     ];
 
     const booleanFields = [
@@ -55,24 +53,9 @@ const PricingContextForm = ({
 
                 <Divider />
 
-                <TextField
-                    select
-                    fullWidth
-                    size="small"
-                    label="Cennik"
-                    value={context?.priceListId || ''}
-                    onChange={event => onChange('priceListId', event.target.value)}
-                >
-                    {priceLists.map(item => (
-                        <MenuItem key={item.id} value={item.id}>
-                            {item.name}
-                        </MenuItem>
-                    ))}
-                </TextField>
-
                 <Grid container spacing={1}>
                     {numericFields.map(field => (
-                        <Grid key={field.name} size={6}>
+                        <Grid key={field.name} size={12}>
                             <TextField
                                 fullWidth
                                 size="small"
@@ -84,7 +67,7 @@ const PricingContextForm = ({
                         </Grid>
                     ))}
 
-                    <Grid size={6}>
+                    <Grid size={12}>
                         <TextField
                             select={stampOptions.length > 0}
                             fullWidth
@@ -99,16 +82,6 @@ const PricingContextForm = ({
                                 </MenuItem>
                             ))}
                         </TextField>
-                    </Grid>
-
-                    <Grid size={6}>
-                        <TextField
-                            fullWidth
-                            size="small"
-                            label="Waluta"
-                            value={context.currency ?? ''}
-                            slotProps={{ input: { readOnly: true } }}
-                        />
                     </Grid>
                 </Grid>
 
@@ -127,6 +100,8 @@ const PricingContextForm = ({
                         />
                     ))}
                 </Stack>
+
+                
 
                 <Typography variant="caption" color="text.secondary">
                     Parametry robocze kalkulacji. Zmiany nie są zapisywane w zamówieniu.

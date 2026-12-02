@@ -1,6 +1,5 @@
-import type { PricingConfig } from './pricingTypes.ts';
 
-export const pricingConfig: PricingConfig = {
+const pricingConfig = {
 
     // =====================================================
     // SIZE RANGES
@@ -39,6 +38,7 @@ export const pricingConfig: PricingConfig = {
             target: { category: ['Obverse', 'Reverse'], group: 'Plating' },
             mode: 'all',
             discount: 50,
+            setupDiscount: 50,
             priority: 10,
         },
         {
@@ -48,6 +48,7 @@ export const pricingConfig: PricingConfig = {
             minItems: 2,
             mode: 'exceptHighest',
             discount: 50,
+            setupDiscount: 50,
             priority: 20,
         },
         {
@@ -57,6 +58,7 @@ export const pricingConfig: PricingConfig = {
             minItems: 2,
             mode: 'exceptHighest',
             discount: 50,
+            setupDiscount: 50,
             priority: 20,
         },
         {

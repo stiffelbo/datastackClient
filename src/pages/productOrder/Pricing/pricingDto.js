@@ -1,33 +1,8 @@
-import type { PricingContext, PricingItem } from './pricingTypes.ts';
-
-// =========================================================
-// CONTEXT INPUT
-// =========================================================
-
-export interface PricingContextInput {
-    priceListId?: number | string | null;
-    currency?: string | null;
-
-    quantity?: number | string | null;
-    diameter?: number | string | null;
-    stamp?: string | null;
-
-    highRelief?: boolean | number | string | null;
-    elaborated?: boolean | number | string | null;
-    realizationNo?: number | string | null;
-
-    designPrice?: number | string | null;
-    manualDiscount?: number | string | null;
-    conversionRate?: number | string | null;
-    gmi?: boolean | number | string | null;
-}
-
-
 // =========================================================
 // NORMALIZATION
 // =========================================================
 
-const toNumber = (value: unknown, fallback = 0): number => {
+const toNumber = (value, fallback = 0) => {
     if (value == null || value === '') return fallback;
 
     const number = Number(value);
@@ -35,11 +10,11 @@ const toNumber = (value: unknown, fallback = 0): number => {
     return Number.isFinite(number) ? number : fallback;
 };
 
-const toBoolean = (value: unknown): boolean => {
+const toBoolean = value => {
     return value === true || value === 1 || value === '1' || value === 'true';
 };
 
-const toString = (value: unknown, fallback = ''): string => {
+const toString = (value, fallback = '') => {
     if (value == null) return fallback;
 
     return String(value).trim() || fallback;
@@ -47,15 +22,17 @@ const toString = (value: unknown, fallback = ''): string => {
 
 
 // =========================================================
-// PRICING CONTEXT DTO
+// CONTEXT
 // =========================================================
 
-export const toPricingContext = (data: PricingContextInput): PricingContext => {
+export const toPricingContext = data => {
     return {
         priceListId: toNumber(data.priceListId),
         currency: toString(data.currency),
 
         quantity: toNumber(data.quantity),
+        quantityInvoiced: toNumber(data.quantityInvoiced),
+
         diameter: toNumber(data.diameter),
         stamp: toString(data.stamp),
 
@@ -66,27 +43,17 @@ export const toPricingContext = (data: PricingContextInput): PricingContext => {
         designPrice: toNumber(data.designPrice),
         manualDiscount: toNumber(data.manualDiscount),
         conversionRate: toNumber(data.conversionRate, 1),
+
         gmi: toBoolean(data.gmi),
     };
 };
 
-// =========================================================
-// PRICING ITEM INPUT
-// =========================================================
-
-export interface PricingItemInput {
-    id: number | string;
-    code: string;
-    label: string;
-    data?: Record<string, unknown>;
-}
-
 
 // =========================================================
-// PRICING ITEM DTO
+// ITEM
 // =========================================================
 
-export const toPricingItem = (item: PricingItemInput): PricingItem => {
+export const toPricingItem = item => {
     const data = item.data ?? {};
 
     return {
@@ -98,7 +65,6 @@ export const toPricingItem = (item: PricingItemInput): PricingItem => {
         category: toString(data.category ?? data.side) || null,
         group: toString(data.group_name ?? data.type) || null,
         subgroup: toString(data.subgroup) || null,
-        discountGroup: toString(data.discount_group) || null,
 
         setupPrice: toNumber(data.setup_price, NaN),
         reorderPrice: toNumber(data.reorder_price, NaN),
@@ -112,11 +78,6 @@ export const toPricingItem = (item: PricingItemInput): PricingItem => {
     };
 };
 
-
-// =========================================================
-// PRICING ITEMS DTO
-// =========================================================
-
-export const toPricingItems = (items: PricingItemInput[]): PricingItem[] => {
+export const toPricingItems = items => {
     return items.map(toPricingItem);
 };

@@ -38,6 +38,7 @@ export interface ItemConfig {
     fontSize?: number;
     secondaryFontSize?: number;
     gap?: number;
+    order?: string[];
 }
 
 export interface Config {
