@@ -169,6 +169,7 @@ const ProductOrderPricingContent = ({ id, row, rwd, productOrderEntity }) => {
         items: toPricingItems(configurator.selectedItems),
         context: pricingContext,
         config: pricingConfig,
+        initialOverrides: row.pricing || ''
     });
 
     const handleContextReset = () => {
