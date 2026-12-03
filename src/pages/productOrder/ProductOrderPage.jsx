@@ -12,6 +12,7 @@ import ProductOrderShifts from './ProductOrderShifts';
 import ProductOrderDocuments from './ProductOrderDocuments';
 import ProductionTasksManager from '../jiraIssueProductionTasks/IssueProductionTasks/ProductionTasksManager';
 import ProductOrderPricing from './Pricing/ProductOrderPricing';
+import GemWorklog from './GemWorklog';
 
 const ProductOrderPage = ({
   entityName,
@@ -38,6 +39,12 @@ const ProductOrderPage = ({
       label: 'Wycena',
       pageKey: 'product_order.pricing', // klucz z rejestru stron
       component: <ProductOrderPricing id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
+    },
+    {
+      key: 'worklog',
+      label: 'Czasy',
+      pageKey: 'product_order.czasy', // klucz z rejestru stron
+      component: <GemWorklog id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
     },
     {
       key: 'design',
