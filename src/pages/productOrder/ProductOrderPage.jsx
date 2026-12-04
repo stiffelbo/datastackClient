@@ -12,6 +12,7 @@ import ProductOrderShifts from './ProductOrderShifts';
 import ProductOrderDocuments from './ProductOrderDocuments';
 import ProductionTasksManager from '../jiraIssueProductionTasks/IssueProductionTasks/ProductionTasksManager';
 import ProductOrderPricing from './Pricing/ProductOrderPricing';
+import ProductOrderReports from './ProductOrderReports';
 import GemWorklog from './GemWorklog';
 
 const ProductOrderPage = ({
@@ -45,6 +46,12 @@ const ProductOrderPage = ({
       label: 'Czasy',
       pageKey: 'product_order.czasy', // klucz z rejestru stron
       component: <GemWorklog id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
+    },
+    {
+      key: 'reports',
+      label: 'Raporty',
+      pageKey: 'product_order.reports', // klucz z rejestru stron
+      component: <ProductOrderReports id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
     },
     {
       key: 'design',

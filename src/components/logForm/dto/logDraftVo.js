@@ -15,7 +15,8 @@ export function logDraftVo({
     tasksState = [],
     brigadesState = [],
     processesState = {},
-    nonTaskRemarks = 'test'
+    nonTaskRemarks = 'test',
+    reference
 }) {
     const selectedTasks = safeArray(tasksState);
     const selectedEmployees = safeArray(brigadesState).filter((item) => item.isSelected);
@@ -80,6 +81,7 @@ export function logDraftVo({
                 const employeeAllocation = employeeQtyAllocations[0];
                 operationLogs.push(
                     operationLogDto({
+                        reference,
                         task: allocation.task,
                         employee,
                         process: selectedProcess,
@@ -106,6 +108,7 @@ export function logDraftVo({
 
                 machineLogs.push(
                     machineLogDto({
+                        reference,
                         task: allocation.task,
                         employee: selectedEmployees[0] ?? null,
                         process: selectedProcess,
@@ -168,6 +171,7 @@ export function logDraftVo({
 
                 materialLogs.push(
                     materialLogDto({
+                        reference,
                         task,
                         employee: materialEmployee,
                         process: selectedProcess,
@@ -436,6 +440,7 @@ export function logDraftVo({
 
                     outputLogs.push(
                         outputLogDto({
+                            reference,
                             task,
                             employee: employeeAllocation.employee,
                             process: selectedProcess,
@@ -467,6 +472,7 @@ export function logDraftVo({
 
             operationLogs.push(
                 operationLogDto({
+                    reference,
                     task: null,
                     employee,
                     process: selectedProcess,

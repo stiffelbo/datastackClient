@@ -61,7 +61,6 @@ const NAV_ITEMS = [
 ];
 
 const JiraIssueReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
-
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down("md"));
     const height = rwd.height - 192;
@@ -77,6 +76,7 @@ const JiraIssueReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
                 endpoint={'/jira_issue_operation_log/'}
                 height={height}
                 issue={row}
+                productOrder={null}
                 label="Czasy Pracy"
             />
         if (activeView === 'machineUsageLog')
@@ -85,6 +85,7 @@ const JiraIssueReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
                 endpoint={'/jira_issue_machine_usage_log/'}
                 height={height}
                 issue={row}
+                productOrder={null}
                 label="Czasy Maszyn"
             />
         if (activeView === 'resourceUsageLog')
@@ -93,6 +94,7 @@ const JiraIssueReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
                 endpoint={'/jira_issue_resource_usage_log/'}
                 height={height}
                 issue={row}
+                productOrder={null}
                 label="Użycie zasobów"
             />
         if (activeView === 'productionOutputLog')
@@ -101,6 +103,7 @@ const JiraIssueReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
                 endpoint={'/jira_issue_production_output_log/'}
                 height={height}
                 issue={row}
+                productOrder={null}
                 label="Wydania produkcyjne"
             />
         if (activeView === 'directPurchaseLog')
@@ -109,6 +112,7 @@ const JiraIssueReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
                 endpoint={'/jira_issue_direct_purchase/'}
                 height={height}
                 issue={row}
+                productOrder={null}
                 label="Zakupy bezpośrednie"
             />
     }

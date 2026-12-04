@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { mapJiraTaskResponseToDto, makeUid } from '../dto/jiraTaskDto';
+import { REFERENCES } from '../utils';
+import { mapJiraTaskResponseToDto, mapProductOrderToDto, makeUid } from '../dto/jiraTaskDto';
 
 export function getTaskIdentity(task) {
     return task?.genId ?? null;
@@ -20,7 +21,7 @@ function getTaskKey(task) {
     );
 }
 
-function normalizeTask(task) {
+function normalizeTask(task, reference = REFERENCES.JIRA) {
     if (!task || typeof task !== 'object') return null;
 
     if (Object.prototype.hasOwnProperty.call(task, 'report')) {
@@ -30,7 +31,16 @@ function normalizeTask(task) {
         };
     }
 
-    return mapJiraTaskResponseToDto({ data: task });
+    switch (reference) {
+        case REFERENCES.JIRA:
+            return mapJiraTaskResponseToDto({ data: task });
+
+        case REFERENCES.PRODUCT_ORDER:
+            return mapProductOrderToDto(task);
+
+        default:
+            return null;
+    }
 }
 
 function updateTaskReport(taskOrId, patch) {
@@ -73,10 +83,10 @@ function moveArrayItem(array, fromIndex, toIndex) {
     return next;
 }
 
-export default function useTasks({ onSubmit, initialValues = {}, requiresQuantity = true, requiresRemarks = false, requiresTasks = false }) {
+export default function useTasks({ onSubmit, initialValues = {}, requiresQuantity = true, requiresRemarks = false, requiresTasks = false, reference }) {
     const [tasks, setTasks] = useState(
         Array.isArray(initialValues.tasks)
-            ? initialValues.tasks.map(normalizeTask)
+            ? initialValues.tasks.map(task => normalizeTask(task, reference)).filter(Boolean)
             : []
     );
 
@@ -87,10 +97,10 @@ export default function useTasks({ onSubmit, initialValues = {}, requiresQuantit
     useEffect(() => {
         setTasks(
             Array.isArray(initialValues.tasks)
-                ? initialValues.tasks.map(normalizeTask)
+                ? initialValues.tasks.map(task => normalizeTask(task, reference)).filter(Boolean)
                 : []
         );
-    }, [initialTasksKey]);
+    }, [initialTasksKey, reference]);
 
     function hasTask(taskOrId) {
         const identity =
@@ -118,7 +128,7 @@ export default function useTasks({ onSubmit, initialValues = {}, requiresQuantit
     function addTask(task) {
         if (!task || typeof task !== "object") return;
 
-        const normalized = normalizeTask(task);
+        const normalized = normalizeTask(task, reference);
         if (!normalized) return;
 
         setTasks((prev) => [

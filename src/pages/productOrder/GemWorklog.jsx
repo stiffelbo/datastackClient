@@ -6,12 +6,14 @@ import PowerTable from "../../components/powerTable/powerTable";
 import {Box} from "@mui/material";
 
 const TKW = {
-    1 : 125.04,
-    3 : 60.10,
-    6 : 79.19,
-    5 : 75.24,
-    'default' : 86.85,
-
+    1 : 125.04, //galw
+    3 : 60.10, //wsparcie
+    6 : 79.19, //tampo
+    5 : 75.24, //uv
+    8: 0, //Grafika
+    24 : 0, //Odlewnia
+    58 : 0, //Mennica
+    'default' : 86.85, //inne średnia
 };
 
 const processData = (rows = [], TKW = {}) => {
@@ -72,12 +74,13 @@ const GemWorklogPricing = ({ id, row, entity, rwd, dashboard }) => {
     }, [id]);
 
     return <Box sx={{height: '100%'}}>
+        <p>Dane z bazy danych GEM. Stawki do TKW wpisane na sztywno w kodzie aplikacji. Tylko dla projektów uszlachetnienia</p>
         <PowerTable 
             entityName="ProductOrderGemWorklog"
             data={data}
             loading={loading}
             onRefresh={fetchData}
-            height={rwd.height - 180}
+            height={rwd.height - 230}
         />
     </Box>
 };

@@ -61,3 +61,41 @@ export function mapJiraTaskResponseToDto(response) {
 export function getTaskIdentity(task) {
     return task?.jiraId ?? task?.id ?? task?.jiraKey ?? null;
 }
+
+export function mapProductOrderToDto(row) {
+    if (!row || typeof row !== 'object') return null;
+
+    return {
+        genId: row.genId ?? makeUid(),
+
+        id: row.id ?? null,
+        productId: row.product_id ?? null,
+        realizationNo: row.realization_no ?? null,
+
+        key: row.order_number ?? null,
+        name: row.design ?? row.label ?? null,
+        statusId: row.status_id ?? null,
+        productGroup: row.productType ?? null,
+        qtyToDo: row.qty_ordered ?? null,
+
+        isActive: Boolean(Number(row.is_active)),
+        structureId: row.structure_id ?? null,
+        deadline: row.deadline ?? null,
+        contentCode: row.content_code ?? null,
+
+        numismaticId: row.numismatic_id ?? null,
+        coinCode: row.coinCode ?? null,
+        profileUrl: row.profileUrl ?? null,
+
+        report: row.report ?? {
+            quantity: null,
+            quantityGood: null,
+            quantityScrap: null,
+            dividerFactor: null,
+            is_rework: false,
+            remarks: '',
+            requiresQuantity: true,
+            requiresRemarks: false,
+        },
+    };
+}

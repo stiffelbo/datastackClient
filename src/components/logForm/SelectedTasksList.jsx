@@ -17,6 +17,9 @@ import TaskInfo from "./TaskInfo";
 import InputNumber from "./InputNumber";
 import InputText from "./InputText";
 
+import ProductOrderTaskInfo from "./ProductOrderTaskInfo";
+import { REFERENCES } from "./utils";
+
 
 const pulseIn = keyframes`
     0% {
@@ -205,11 +208,16 @@ function renderTaskItem(
     showDelete,
     settings,
     index,
-    total
+    total,
+    reference
 ) {
+    const TaskComponent = reference === REFERENCES.PRODUCT_ORDER
+        ? ProductOrderTaskInfo
+        : TaskInfo;
+
     return (
         <Box key={getTaskKey(task)}>
-            <TaskInfo
+            <TaskComponent
                 data={task}
                 onRemove={tasksHook.actions.removeTask}
                 showDelete={showDelete}
@@ -220,16 +228,24 @@ function renderTaskItem(
                 isList={true}
             >
                 {renderTaskInputs(task, tasksHook, settings)}
-            </TaskInfo>
+            </TaskComponent>
         </Box>
     );
 }
 
-function renderList(taskItems, tasksHook, showDelete, settings) {
+function renderList(taskItems, tasksHook, showDelete, settings, reference) {
     return (
         <Stack spacing={1}>
             {taskItems.map((task, index) =>
-                renderTaskItem(task, tasksHook, showDelete, settings, index, taskItems.length)
+                renderTaskItem(
+                    task,
+                    tasksHook,
+                    showDelete,
+                    settings,
+                    index,
+                    taskItems.length,
+                    reference
+                )
             )}
         </Stack>
     );
@@ -242,7 +258,8 @@ export default function SelectedTasksList({
     showDelete = true,
     settings = {},
     nonTaskRemarks = '',
-    setNonTaskRemarks = null
+    setNonTaskRemarks = null,
+    reference
 }) {
     const taskItems = tasks?.state?.tasks ?? [];
     const requiresTasks = settings?.meta?.requiresTasks;
@@ -255,8 +272,6 @@ export default function SelectedTasksList({
             setNonTaskRemarks('');
         }
     }, [requiresTasks, isEmpty, nonTaskRemarks]);
-
-    console.log(tasks);
 
     return (
         <Box
@@ -296,7 +311,7 @@ export default function SelectedTasksList({
 
             {isEmpty
                 ? renderEmpty(emptyMessage, requiresTasks, nonTaskRemarks, setNonTaskRemarks)
-                : renderList(taskItems, tasks, showDelete, settings)}
+                : renderList(taskItems, tasks, showDelete, settings, reference)}
         </Box>
     );
 }

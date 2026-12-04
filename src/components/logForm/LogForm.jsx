@@ -18,11 +18,12 @@ import { logDraftVo } from "./dto/logDraftVo";
 import { makeControlTablesSchemas } from "./dto/makeControlTablesSchemas";
 
 //Utils
-import { defaultTime } from "./utils";
+import { defaultTime, REFERENCES } from "./utils";
 
 import Manual from "../Manual";
 
 import JiraTaskLookup from "./JiraTaskLookup";
+import ProductOrderTaskLookup from "./ProductOrderTaskLookup";
 import SelectedTasksList from "./SelectedTasksList";
 import ProcessForm from "./ProcessForm";
 import TimeForm from "./TimeForm";
@@ -34,7 +35,7 @@ import SubmitLogForm from "./SubmitLogForm";
 import MachineIndexedForm from "./MachineIndexedForm";
 import MissingReportsWarning from "./MissingReportsWarning";
 
-const LogForm = ({ initialTasks = [], onTaskAdd = () => { } }) => {
+const LogForm = ({ initialTasks = [], onTaskAdd = () => { }, reference = REFERENCES.JIRA }) => {
 
     const auth = useAuth();
     const { user } = auth;
@@ -102,7 +103,7 @@ const LogForm = ({ initialTasks = [], onTaskAdd = () => { } }) => {
         isProduction = processes.data.selectedProcess.is_production;
     }
 
-    const tasks = useTasks({ requiresQuantity, requiresRemarks, requiresTasks, initialValues: { tasks: initialTasks } });
+    const tasks = useTasks({ requiresQuantity, requiresRemarks, requiresTasks, initialValues: { tasks: initialTasks }, reference });
 
     const draft = logDraftVo({
         tasksState: tasks.state.tasks,
@@ -116,7 +117,8 @@ const LogForm = ({ initialTasks = [], onTaskAdd = () => { } }) => {
             isRework: processes.state.isRework,
             structureId: processes.state.structureId,
         },
-        nonTaskRemarks: nonTaskRemarks
+        nonTaskRemarks: nonTaskRemarks,
+        reference
     });
 
     const log = useJiraIssueUserLogs(auth);
@@ -125,7 +127,7 @@ const LogForm = ({ initialTasks = [], onTaskAdd = () => { } }) => {
         await log.save(draft.logs);
         processes.actions.resetProcesses();
         tasks.actions.clearTasks();
-        if(!singleUser){
+        if (!singleUser) {
             brigade.actions.clearAll();
         }
     }
@@ -230,29 +232,45 @@ const LogForm = ({ initialTasks = [], onTaskAdd = () => { } }) => {
         }
     }
 
+    const renderTaskLookup = () => {
+        switch (reference) {
+            case REFERENCES.JIRA:
+                return initialTasks.length === 0 && (
+                    <JiraTaskLookup
+                        onAdd={tasks.actions.addTask}
+                        sx={{ width: "100%" }}
+                    />
+                );
+
+            case REFERENCES.PRODUCT_ORDER:
+                return initialTasks.length === 0 && (<ProductOrderTaskLookup
+                        onAdd={tasks.actions.addTask}
+                        sx={{ width: "100%" }}
+                    />
+                );
+
+            default:
+                return null;
+        }
+    };
+
     return <Box mt={3} sx={{ width: '100%', height: height - 112, overflowY: 'auto', pr: 2 }}>
-        <MissingReportsWarning report={user?.worklog}/>
+        <MissingReportsWarning report={user?.worklog} />
         <Grid container spacing={2} alignItems="flex-start" sx={{ mb: 3 }}>
             <Grid item size={{ xs: 12, sm: 12, md: 12, lg: 6, xl: 6 }}>
                 <Grid container spacing={1} alignItems="center" sx={{ mb: 2 }}>
                     <Grid item sx={{ flexShrink: 0 }}>
-                        <Manual
-                            name="LogFormDoc"
-                            iconOnly
-                        />
+                        <Manual name="LogFormDoc" iconOnly />
                     </Grid>
+
                     <Grid item zeroMinWidth sx={{ flexGrow: 1 }}>
-                        {initialTasks.length === 0 && (
-                            <JiraTaskLookup
-                                onAdd={tasks.actions.addTask}
-                                sx={{ width: "100%" }}
-                            />
-                        )}
+                        {renderTaskLookup()}
                     </Grid>
                 </Grid>
 
                 <SelectedTasksList
                     tasks={tasks}
+                    reference={reference}
                     requiresTasks={requiresTasks}
                     sx={{ mb: 2 }}
                     showDelete={initialTasks.length === 0}

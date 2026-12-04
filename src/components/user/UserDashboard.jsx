@@ -10,6 +10,7 @@ import LogForm from "../logForm/LogForm";
 import OperationLog from "./OperationalLog";
 import UsersPagesStack from "./UsersPagesStack";
 import UserWorkReport from "./UserWorkReport";
+import LogFormWrapper from "./LogFormWrapper";
 
 import {
     Box,
@@ -49,7 +50,7 @@ const NAV_ITEMS = [
         key: "logForm",
         label: "Raportuj",
         icon: <AlarmAddIcon fontSize="small" color="success" />,
-        component: <LogForm />,
+        component: <LogFormWrapper />,
     },
     {
         key: "operationLog",

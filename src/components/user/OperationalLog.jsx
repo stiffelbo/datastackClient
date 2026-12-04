@@ -7,16 +7,27 @@ import useEntity from '../../hooks/useEntity';
 import PowerTable from '../powerTable/powerTable';
 import RenderLink from '../../pages/jiraIssue/RenderLink';
 
-const OperationLog = ({entityName, endpoint, height = null, issue = {}, query = {}, label = "", onChange = null}) => {
-
-    const effectiveQuery = {...query, issue_id : issue.id};
-    const entity = useEntity({ entityName, endpoint, query: effectiveQuery, schemaQuery : {issue_id : issue.id}});
+const OperationLog = ({entityName, endpoint, height = null, issue = {}, productOrder = {}, query = {}, label = "", onChange = null}) => {
 
     const issueId = issue?.id;
+    const poId = productOrder?.id;
+
+    const effectiveQuery = {...query};
+    const schemaQuery = {};
+    if(issueId) {
+        effectiveQuery.issue_id = issueId;
+        schemaQuery.issue_id = issueId;
+    }
+    if(poId) {
+        effectiveQuery.product_order_id = poId;
+        schemaQuery.product_order_id = poId;
+    }
+
+    const entity = useEntity({ entityName, endpoint, query: effectiveQuery, schemaQuery : schemaQuery});
 
     useEffect(() => {
         entity.refresh();
-    }, [entityName, endpoint, issueId]);
+    }, [entityName, endpoint, issueId, poId]);
 
     const effectiveHeight = height ? height - 36 : window.innerHeight - 166;
 
@@ -37,6 +48,14 @@ const OperationLog = ({entityName, endpoint, height = null, issue = {}, query = 
         }
     };
 
+    const initialForm = {};
+    if(issueId){
+        initialForm.issue_id = issueId;
+    }
+    if(poId){
+        initialForm.product_order_id = poId;
+    }
+
     return (
         <PowerTable
             entityName={entityName}
@@ -48,7 +67,7 @@ const OperationLog = ({entityName, endpoint, height = null, issue = {}, query = 
             columnSchema={entity.schema.columns}
 
             addFormSchema={entity.schema.addForm}
-            addFormInitialValues={{issue_id: issue.id}}
+            addFormInitialValues={initialForm}
             bulkEditFormSchema={entity.schema.bulkEditForm}
             importSchema={null}
 

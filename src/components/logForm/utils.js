@@ -1,3 +1,20 @@
+export const REFERENCES = {
+    JIRA : 'jira_issue',
+    PRODUCT_ORDER : 'product_order'
+}
+
+export function resolveTaskReference(task, reference = REFERENCES.JIRA) {
+    return {
+        issue_id: reference === REFERENCES.JIRA
+            ? toIntOrNull(task?.id)
+            : null,
+
+        product_order_id: reference === REFERENCES.PRODUCT_ORDER
+            ? toIntOrNull(task?.id)
+            : null,
+    };
+}
+
 export function normalizeTimeValue(value = null) {
     return {
         date: value?.date ?? "",
