@@ -5,6 +5,7 @@ import JiraIssueDetails from './JiraIssueDetails';
 import LogForm from '../../components/logForm/LogForm';
 import JiraIssueTree from './JiraIssueTree';
 import JiraIssueReports from './JiraIssueReports';
+import JiraIssueQC from './JiraIssueQC';
 import ProductionTasksManager from '../jiraIssueProductionTasks/IssueProductionTasks/ProductionTasksManager';
 import Bilans from './Bilans/Bilans';
 
@@ -34,6 +35,12 @@ const JiraIssuePage = ({
       label: 'Raporty',
       pageKey: 'jiraissue.reports', // klucz z rejestru stron
       component: <JiraIssueReports id={id} row={row} rwd={rwd}/>,
+    },
+    {
+      key: 'qc',
+      label: 'QC',
+      pageKey: 'jiraissue.qc', // klucz z rejestru stron
+      component: <JiraIssueQC id={id} row={row} rwd={rwd}/>,
     },
     {
       key: 'marchrute',

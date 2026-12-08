@@ -206,9 +206,7 @@ export default function useEntity({
 
             const requestStartedAt = Date.now();
             const res = await http.get(url, { params });
-            const payload = res?.data ?? res;
-
-            const data = payload?.data ?? payload ?? [];
+            const data = res?.data ?? [];
 
             const normalizedData = Array.isArray(data)
                 ? data
@@ -227,7 +225,7 @@ export default function useEntity({
             }
 
             const fallbackCursor = new Date(requestStartedAt - 60000).toISOString();
-            const syncCursor = payload?.syncCursor || fallbackCursor;
+            const syncCursor = res?.syncCursor || fallbackCursor;
 
             setEntityData(cacheKey, prev => ({
                 ...prev,

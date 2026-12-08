@@ -52,7 +52,7 @@ const QCDefectsTable = ({
     return c;
 });
 
-    console.log(columns);
+    console.log(entity.rows);
 
     return (
         <PowerTable

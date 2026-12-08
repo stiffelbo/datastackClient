@@ -15,7 +15,6 @@ const QCManager = ({
     context,
     height = 400,
 }) => {
-    console.log(context);
     const manager = useQCManager({ entity, filesEntity, context });
 
     return (
