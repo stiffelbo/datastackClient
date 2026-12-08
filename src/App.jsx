@@ -35,6 +35,8 @@ import ProductOrder from './pages/productOrder/ProductOrder';
 import ProductOrderProduction from './pages/productOrderProduction/ProductOrderProduction';
 import Numismatics from './pages/numismatics/Numismatics';
 import NumismaticAccessories from './pages/numismaticAccessories/NumismaticAccessories';
+import QC from './pages/qc/QC';
+import QCTypes from './pages/qcTypes/QCTypes';
 import Locations from './pages/locations/Locations';
 import JiraIssue from './pages/jiraIssue/JiraIssue';
 import JiraIssueHistory from './pages/jiraIssue/JiraIssueHistory';
@@ -200,6 +202,14 @@ const App = () => (
         <Route path="product/:id/:tab" element={<Product />} />
         <Route path="product/:id" element={<Product />} />
         <Route path="product" element={<Product />} />
+
+        <Route path="qctypes/:id/:tab" element={<QCTypes />} />
+        <Route path="qctypes/:id" element={<QCTypes />} />
+        <Route path="qctypes" element={<QCTypes />} />
+
+        <Route path="qcdefects/:id/:tab" element={<QC />} />
+        <Route path="qcdefects/:id" element={<QC />} />
+        <Route path="qcdefects" element={<QC />} />
 
         <Route path="numismaticaccessories/:id/:tab" element={<NumismaticAccessories />} />
         <Route path="numismaticaccessories/:id" element={<NumismaticAccessories />} />

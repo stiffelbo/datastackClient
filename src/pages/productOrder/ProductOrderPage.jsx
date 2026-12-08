@@ -14,6 +14,7 @@ import ProductionTasksManager from '../jiraIssueProductionTasks/IssueProductionT
 import ProductOrderPricing from './Pricing/ProductOrderPricing';
 import ProductOrderReports from './ProductOrderReports';
 import GemWorklog from './GemWorklog';
+import ProductOrderQC from './ProductOrderQC';
 
 const ProductOrderPage = ({
   entityName,
@@ -64,6 +65,12 @@ const ProductOrderPage = ({
       label: 'Reorder',
       pageKey: 'product_order.reorder',
       component: <AddProductOrder data={{product_id : row.product_id}} ordersEntity={entity} orderId={id} rwd={rwd}/>,
+    },
+    {
+      key: 'qc',
+      label: 'QC',
+      pageKey: 'product_order.qc',
+      component: <ProductOrderQC id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard}/>,
     },
     {
       key: 'productionTasks',
