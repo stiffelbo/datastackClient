@@ -17,7 +17,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 
-const QCDefectGallery = ({ manager, canEdit = false }) => {
+const QCDefectGallery = ({ manager, canEdit = true }) => {
     const {
         dialog,
         galleryFiles,
@@ -150,22 +150,22 @@ const QCDefectGallery = ({ manager, canEdit = false }) => {
                         </span>
                     </Tooltip>
 
-                    {canEdit && (
-                        <Tooltip title="Usuń zdjęcie">
-                            <span>
-                                <IconButton
-                                    color="error"
-                                    disabled={!file || filesLoading || deleting}
-                                    onClick={handleDelete}
-                                >
-                                    {deleting
-                                        ? <CircularProgress size={24} color="inherit" />
-                                        : <DeleteOutlineIcon />
-                                    }
-                                </IconButton>
-                            </span>
-                        </Tooltip>
-                    )}
+
+                    <Tooltip title="Usuń zdjęcie">
+                        <span>
+                            <IconButton
+                                color="error"
+                                disabled={!file || filesLoading || deleting}
+                                onClick={handleDelete}
+                            >
+                                {deleting
+                                    ? <CircularProgress size={24} color="inherit" />
+                                    : <DeleteOutlineIcon />
+                                }
+                            </IconButton>
+                        </span>
+                    </Tooltip>
+
 
                     <IconButton
                         color="inherit"

@@ -18,6 +18,8 @@ const ProductOrderQC = ({ id, row, entity, rwd, dashboard }) => {
         },
     });
 
+    console.log(qcEntity);
+
     const filesEntity = useQCFiles();
 
     const context = {

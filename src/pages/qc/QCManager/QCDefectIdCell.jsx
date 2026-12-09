@@ -14,7 +14,6 @@ import CollectionsOutlinedIcon from "@mui/icons-material/CollectionsOutlined";
 
 const QCDefectIdCell = ({ row, manager, canEdit = false }) => {
 
-    console.log(row);
     const inputRef = useRef(null);
     const [uploading, setUploading] = useState(false);
 

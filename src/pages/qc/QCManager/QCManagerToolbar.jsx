@@ -67,29 +67,7 @@ const QCManagerToolbar = ({ manager }) => {
             )}
 
             <Divider orientation="vertical" flexItem />
-
-            <Button
-                size="small"
-                startIcon={<FactCheckOutlinedIcon />}
-                disabled={!hasSelection || loading}
-                onClick={() => openDialog("review", {
-                    ids: selectedRows.map(row => row.id),
-                })}
-            >
-                Akceptacja
-            </Button>
-
-            <Button
-                size="small"
-                startIcon={<CallSplitOutlinedIcon />}
-                disabled={selectedRows.length !== 1 || loading}
-                onClick={() => openDialog("split", {
-                    id: selectedRows[0].id,
-                })}
-            >
-                Podziel
-            </Button>
-
+            
             <Button
                 size="small"
                 startIcon={<CollectionsOutlinedIcon />}
@@ -112,16 +90,14 @@ const QCManagerToolbar = ({ manager }) => {
                 Raport
             </Button>
 
-            <Button
-                size="small"
-                startIcon={<FolderZipOutlinedIcon />}
-                disabled={!manager.downloadFiles || !reportRows.length}
-                onClick={() => manager.downloadFiles(
-                    reportRows.map(row => row.id)
-                )}
-            >
-                ZIP
-            </Button>
+            <Tooltip title="Pobierz Zdjęcia">
+                <IconButton
+                    onClick={() => manager.downloadContextFiles()}
+                    disabled={manager.loading || !manager.rows.length}
+                >
+                    <FolderZipOutlinedIcon />
+                </IconButton>
+            </Tooltip>
 
             <Button
                 size="small"

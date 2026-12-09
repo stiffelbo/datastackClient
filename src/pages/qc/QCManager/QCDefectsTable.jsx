@@ -25,41 +25,36 @@ const QCDefectsTable = ({
 
     const getRowStyles = createGetQCRowStyles(theme);
 
-    const handleUpdateField = (data) => {
-        return entity.updateField(data);
-    };
-
     const handleDelete = async (id) => {
         return await entity.remove(id);
     };
 
     const columns = (entity.schema?.columns ?? []).map(c => {
-    if (c.field === "id") {
-        return {
-            ...c,
-            width: 80,
-            editable: false,
-            renderCell: params => (
-                <QCDefectIdCell
-                    row={params.row}
-                    manager={manager}
-                    canEdit={true}
-                />
-            ),
-        };
-    }
+        if (c.field === "id") {
+            return {
+                ...c,
+                width: 80,
+                editable: false,
+                renderCell: params => (
+                    <QCDefectIdCell
+                        row={params.row}
+                        manager={manager}
+                        canEdit={true}
+                    />
+                ),
+            };
+        }
 
-    return c;
-});
+        return c;
+    });
 
-    console.log(entity.rows);
 
     return (
         <PowerTable
-            entityName={entity.entityName ?? "POQcDefects"}
+            entityName={entity.entityName ?? "POQcDefectsTable"}
             width={width}
             height={height}
-            rowHeight={45}
+            rowHeight={60}
             loading={entity.loading}
             data={entity.rows}
             columnSchema={columns}
@@ -71,7 +66,7 @@ const QCDefectsTable = ({
 
             onRefresh={entity.refresh}
             onPost={entity.create}
-            onEdit={handleUpdateField}
+            onEdit={entity.updateField}
             onUpload={null}
             onBulkEdit={null}
             onDelete={handleDelete}

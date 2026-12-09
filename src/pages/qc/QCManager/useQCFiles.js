@@ -193,6 +193,30 @@ const useQCFiles = () => {
         link.remove();
     };
 
+    const downloadContext = (context) => {
+        if (!context?.id) return;
+
+        const field = {
+            po: "product_order_id",
+            issue: "issue_id",
+        }[context.type];
+
+        if (!field) return;
+
+        const params = new URLSearchParams({
+            [field]: context.id,
+        });
+
+        const link = document.createElement("a");
+
+        link.href = `${appUrl}/api/qc_defects/downloadFiles.php?${params}`;
+        link.download = "";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    };
+
     return {
         rows,
         filesById,
@@ -207,6 +231,7 @@ const useQCFiles = () => {
 
         download,
         downloadMany,
+        downloadContext,
 
         clear,
         clearError: () => setError(null),

@@ -110,11 +110,15 @@ const useQCManager = ({ entity, filesEntity, context }) => {
     };
 
     const downloadFiles = (ids) => {
-        filesEntity?.downloadMany(ids);
+        return filesEntity?.downloadMany(ids);
     };
 
-    const downloadFile = (file) => {
-        filesEntity?.download(file);
+    const downloadContextFiles = () => {
+        if (context?.id && ["po", "issue"].includes(context.type)) {
+            return filesEntity?.downloadContext(context);
+        }
+
+        return filesEntity?.downloadMany(rows.map(row => row.id));
     };
 
     // =====================================================
@@ -159,12 +163,12 @@ const useQCManager = ({ entity, filesEntity, context }) => {
 
         // Actions
         refresh,
-        
+
 
         uploadFiles,
         removeFile,
-        downloadFile,
         downloadFiles,
+        downloadContextFiles
     };
 };
 
