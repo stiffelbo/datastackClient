@@ -78,6 +78,7 @@ import CostsParser from './pages/costsParser/CostsParser';
 import ToolsTypes from './pages/toolsTypes/ToolsTypes';
 import Production from './pages/production/Production';
 import Board from './pages/board/Board';
+import Activity from './pages/activity/Activity';
 
 const App = () => (
     <Routes>
@@ -96,6 +97,7 @@ const App = () => (
                 
         <Route path="ongoingproduction" element={<OnGoingProduction />} />
         <Route path="board" element={<Board />} />
+        <Route path="activity" element={<Activity />} />
         
         <Route path="productordertools/:id/:tab" element={<ProductOrderTools />} />
         <Route path="productordertools/:id" element={<ProductOrderTools />} />

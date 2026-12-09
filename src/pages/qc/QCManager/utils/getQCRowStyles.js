@@ -3,14 +3,12 @@ import { alpha } from "@mui/material/styles";
 export const createGetQCRowStyles = (theme) => (row) => {
     const palette = theme.palette;
 
-    if (Number(row.is_active) === 0) {
-        return {
-            backgroundColor: alpha(palette.text.primary, 0.08),
-            color: palette.text.disabled,
-        };
-    }
-
     switch (row.approval_status) {
+        case "pending":
+            return {
+                backgroundColor: alpha(palette.info.main, 0.10),
+            };
+
         case "approved":
             return {
                 backgroundColor: alpha(palette.success.main, 0.08),
