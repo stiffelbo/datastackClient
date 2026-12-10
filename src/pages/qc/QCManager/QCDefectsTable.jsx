@@ -65,11 +65,11 @@ const QCDefectsTable = ({
             importSchema={null}
 
             onRefresh={entity.refresh}
-            onPost={entity.create}
-            onEdit={entity.updateField}
+            onPost={manager.create}
+            onEdit={manager.updateField}
             onUpload={null}
             onBulkEdit={null}
-            onDelete={handleDelete}
+            onDelete={manager.remove}
             onBulkDelete={null}
 
             error={entity.error}

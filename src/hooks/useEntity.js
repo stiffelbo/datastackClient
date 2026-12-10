@@ -26,6 +26,7 @@ export const EntitySyncMode = Object.freeze({
 });
 
 const defaultApiConfig = Object.freeze({
+    action: EntitySyncMode.NONE,
     create: EntitySyncMode.ONE,
     update: EntitySyncMode.ONE,
     updateField: EntitySyncMode.ONE,
@@ -516,6 +517,7 @@ export default function useEntity({
     // API SYNCHRONIZATION
     // ============================================================
 
+    const actionSync = apiConfig?.action?.sync ?? defaultApiConfig.action;
     const createSync = apiConfig?.create?.sync ?? defaultApiConfig.create;
     const updateSync = apiConfig?.update?.sync ?? defaultApiConfig.update;
     const updateFieldSync = apiConfig?.updateField?.sync ?? defaultApiConfig.updateField;
@@ -601,6 +603,36 @@ export default function useEntity({
             setLoading(false);
         }
     }, [resolveEndpoint, syncAfterMutation, createSync, entityName]);
+
+    const action = useCallback(async (data) => {
+        const url = resolveEndpoint('action');
+
+        if (!url) {
+            toast.warning('Akcje wyłączone dla tej encji.');
+            return null;
+        }
+
+        setLoading(true);
+        setError(null);
+
+        try {
+            const res = await http.post(url, data);
+
+            await syncAfterMutation(actionSync, res.id ?? null);
+
+            toast.success(res.message ?? 'Akcja wykonana.');
+
+            return res;
+
+        } catch (err) {
+            console.error('action error', err);
+            setError(err);
+            toast.error('Błąd wykonania akcji.');
+            throw err;
+        } finally {
+            setLoading(false);
+        }
+    }, [resolveEndpoint, syncAfterMutation, actionSync]);
 
     const updateField = useCallback(async ({ id, field, value }) => {
         const url = resolveEndpoint('updateField');
@@ -1039,6 +1071,7 @@ export default function useEntity({
 
         // handlers (return null for handlers that are disabled)
         clearError: () => setError(null),
+        action: resolveEndpoint('action') ? action : null,
         create: resolveEndpoint('create') ? create : null,
         updateField: resolveEndpoint('updateField') ? updateField : null,
         update: resolveEndpoint('update') ? update : null,

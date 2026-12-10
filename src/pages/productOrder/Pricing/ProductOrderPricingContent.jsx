@@ -113,7 +113,6 @@ const getPricingContextData = row => {
 
 const ProductOrderPricingContent = ({ id, row, rwd, productOrderEntity }) => {
     if (!id || !row) return null;
-    if (!(Number(row.price_list_id) > 0)) return <Alert severity="info">Wybierz cennik.</Alert>;
 
     const [context, setContext] = useState(() => getPricingContextData(row));
 

@@ -1,6 +1,7 @@
 import React from "react";
 
 import useEntity from "../../hooks/useEntity";
+import { EntitySyncMode } from "../../hooks/useEntity";
 
 import QCManager from "../qc/QCManager/QCManager";
 import useQCFiles from "../qc/QCManager/useQCFiles";
@@ -16,9 +17,12 @@ const ProductOrderQC = ({ id, row, entity, rwd, dashboard }) => {
         schemaQuery: {
             product_order_id: id,
         },
+        apiConfig: {
+            action: {
+                sync: EntitySyncMode.CHANGES,
+            },
+        },
     });
-
-    console.log(qcEntity);
 
     const filesEntity = useQCFiles();
 

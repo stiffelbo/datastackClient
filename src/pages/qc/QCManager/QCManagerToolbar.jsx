@@ -8,15 +8,15 @@ import {
     Tooltip,
     IconButton,
     Divider,
+    Badge,
+    CircularProgress,
 } from "@mui/material";
 
-import RefreshIcon from "@mui/icons-material/Refresh";
-import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 import CollectionsOutlinedIcon from "@mui/icons-material/CollectionsOutlined";
 import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
 import FolderZipOutlinedIcon from "@mui/icons-material/FolderZipOutlined";
-import CallSplitOutlinedIcon from "@mui/icons-material/CallSplitOutlined";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
+import ForwardToInboxOutlinedIcon from "@mui/icons-material/ForwardToInboxOutlined";
 
 const QCManagerToolbar = ({ manager }) => {
     const {
@@ -25,8 +25,10 @@ const QCManagerToolbar = ({ manager }) => {
         hasSelection,
         loading,
         openDialog,
-        refresh,
         clearSelection,
+        notify,
+        notifying,
+        notificationRequired,
     } = manager;
 
     const pendingCount = rows.filter(
@@ -35,6 +37,15 @@ const QCManagerToolbar = ({ manager }) => {
 
     const reportRows = hasSelection ? selectedRows : rows;
 
+    const handleNotify = async () => {
+        if (!notify || notifying) return;
+
+        try {
+            await notify();
+        } catch {
+            // Obsługa błędu przez useEntity.action().
+        }
+    };
     return (
         <Stack
             direction="row"
@@ -67,7 +78,7 @@ const QCManagerToolbar = ({ manager }) => {
             )}
 
             <Divider orientation="vertical" flexItem />
-            
+
             <Button
                 size="small"
                 startIcon={<CollectionsOutlinedIcon />}
@@ -90,27 +101,74 @@ const QCManagerToolbar = ({ manager }) => {
                 Raport
             </Button>
 
-            <Tooltip title="Pobierz Zdjęcia">
-                <IconButton
-                    onClick={() => manager.downloadContextFiles()}
-                    disabled={manager.loading || !manager.rows.length}
-                >
-                    <FolderZipOutlinedIcon />
-                </IconButton>
+            <Tooltip title="Pobierz zdjęcia">
+                <span>
+                    <IconButton
+                        size="small"
+                        onClick={() => manager.downloadContextFiles()}
+                        disabled={loading || !rows.length}
+                    >
+                        <FolderZipOutlinedIcon />
+                    </IconButton>
+                </span>
             </Tooltip>
 
-            <Button
-                size="small"
-                startIcon={<SendOutlinedIcon />}
-                disabled={!manager.markSentToClient || !hasSelection}
-                onClick={() => openDialog("send", {
-                    ids: selectedRows.map(row => row.id),
-                })}
-            >
-                Wysłano do klienta
-            </Button>
+            <Tooltip title="Oznacz wady jako wysłane do klienta">
+                <span>
+                    <Button
+                        size="small"
+                        variant="outlined"
+                        startIcon={<SendOutlinedIcon />}
+                        disabled={loading || !manager.canMarkSentToClient}
+                        onClick={manager.markSentToClient}
+                    >
+                        Wysłano do klienta ({manager.rowsToSend.length})
+                    </Button>
+                </span>
+            </Tooltip>
 
             <Box sx={{ flex: 1 }} />
+
+            {/* NOTYFIKACJE */}
+
+            {notify && notificationRequired && (
+                <Tooltip
+                    title={
+                        notificationRequired
+                            ? "Rejestr wad zawiera zmiany, o których nie powiadomiono odbiorców."
+                            : "Wyślij aktualny raport kontroli jakości."
+                    }
+                >
+                    <span>
+                        <Badge
+                            color="error"
+                            variant="dot"
+                            invisible={!notificationRequired}
+                        >
+                            <Button
+                                size="small"
+                                color={notificationRequired ? "warning" : "primary"}
+                                variant={notificationRequired ? "contained" : "outlined"}
+                                disableElevation
+                                disabled={loading || notifying}
+                                onClick={handleNotify}
+                                startIcon={
+                                    notifying
+                                        ? <CircularProgress size={16} color="inherit" />
+                                        : <ForwardToInboxOutlinedIcon />
+                                }
+                            >
+                                {notifying
+                                    ? "Wysyłanie..."
+                                    : notificationRequired
+                                        ? "Powiadom o zmianach"
+                                        : "Powiadom"
+                                }
+                            </Button>
+                        </Badge>
+                    </span>
+                </Tooltip>
+            )}
         </Stack>
     );
 };
