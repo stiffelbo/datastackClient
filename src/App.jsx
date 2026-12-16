@@ -13,11 +13,6 @@ import Pages from './pages/pages/Pages';
 import PagesAccess from './pages/pagesaccess/PagesAccess';
 import Employees from './pages/employees/Employees';
 import Structures from './pages/structures/Structures';
-import Clockify from './pages/clockify/Clockify';
-import Salaries from './pages/salaries/Salaries';
-import Costs from './pages/costs/Costs';
-import DepartmentsCostsRaw from './pages/departmentsCostsRaw/DepartmentsCostsRaw';
-import DepartmentsCosts from './pages/departmentsCosts/DepartmentsCosts';
 import Periods from './pages/periods/Periods';
 import Contractor from './pages/contractor/Contractor';
 import Processes from './pages/processes/Processes';
@@ -72,7 +67,6 @@ import UserDashboard from './components/user/UserDashboard';
 import UserLogForm from './pages/users/UserLogForm';
 import NotFound from './pages/NotFound';
 import Sys from './pages/sys/Sys';
-import CostsParser from './pages/costsParser/CostsParser';
 
 //DevOnly
 import ToolsTypes from './pages/toolsTypes/ToolsTypes';
@@ -105,10 +99,7 @@ const App = () => (
         
         <Route path="sys" element={<Sys />} />
         <Route path="synq" element={<SynqWithJira />} />
-        <Route path="costsparser" element={<CostsParser />} />
         <Route path="production" element={<Production />} />
-        <Route path="clockify" element={<Clockify />} />
-        <Route path="salaries" element={<Salaries />} />
         
         <Route path="jiraissuegroups" element={<JiraIssueGroups />} />
         <Route path="jiraissuedirectpurchase" element={<JiraIssueDirectPurchase />} />
@@ -131,9 +122,6 @@ const App = () => (
         <Route path="jiraissueproductiontasks" element={<JiraIssueProductionTasks />} />
 
         <Route path="jiraissueproductionoutputlog" element={<JiraIssueProductionOutputLog />} />
-        <Route path="deptcosts" element={<Costs />} />
-        <Route path="departmentscostsraw" element={<DepartmentsCostsRaw />} />
-        <Route path="departmentscosts" element={<DepartmentsCosts />} />
 
         <Route path="migrations" element={<Migrations />} />
 

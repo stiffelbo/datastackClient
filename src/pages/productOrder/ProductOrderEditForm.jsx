@@ -179,6 +179,7 @@ const ProductOrderEditForm = ({ id, row, rwd, entity, dashboard }) => {
                 id={id}
                 data={row}
                 onNumberChange={val => entity.updateField({id: id,field: 'order_number', value: val})}
+                onProductionRequest={val => entity.updateField({id: id,field: 'production_request_date', value: val})}
             />
 
             {/* ZAMÓWIENIE + ILOŚCI */}

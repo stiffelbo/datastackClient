@@ -11,7 +11,7 @@ const endpoint = "/periods/";
 
 const Periods = () => {
     const entity = useEntity({ entityName, endpoint });
-    
+
     return (
         <BaseEntityDashboard
             renderPage={(props) => <PeriodPage entity={entity} entityName={entityName} {...props} />}

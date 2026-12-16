@@ -16,8 +16,9 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import ProductionNr from "./ProductionNr";
 import ProductionCardPrint from "./ProductionCardPrint";
+import ProductionRequest from "./ProductionRequest";
 
-const ProductOrderHeader = ({ id, data, onNumberChange }) => {
+const ProductOrderHeader = ({ id, data, onNumberChange, onProductionRequest }) => {
     const [imageError, setImageError] = useState(false);
 
     const active = Number(data?.is_active) === 1;
@@ -122,6 +123,15 @@ const ProductOrderHeader = ({ id, data, onNumberChange }) => {
                                 id={id}
                                 value={prodNumber}
                                 onChange={onNumberChange}
+                            />
+                        </Box>
+                        <Box>
+                            <ProductionRequest
+                                id={id}
+                                value={data?.production_request_date}
+                                allowed={data?.productionRequestAllowed}
+                                reasons={data?.productionRequestReasons}
+                                onChange={onProductionRequest}
                             />
                         </Box>
                         <Box>

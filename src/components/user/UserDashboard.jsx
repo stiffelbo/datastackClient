@@ -6,6 +6,7 @@ import UsersTechStack from "./UsersTechStack";
 import AppVersion from "./AppVersion";
 
 import LogForm from "../logForm/LogForm";
+import AutoLogForm from "../logForm/AutoLogForm";
 
 import OperationLog from "./OperationalLog";
 import UsersPagesStack from "./UsersPagesStack";
@@ -36,6 +37,8 @@ import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import PersonIcon from '@mui/icons-material/Person';
 import WebIcon from '@mui/icons-material/Web';
 import AssessmentIcon from '@mui/icons-material/Assessment';
+import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
+
 
 import { useRwd } from "../../context/RwdContext";
 
@@ -53,28 +56,34 @@ const NAV_ITEMS = [
         component: <LogFormWrapper />,
     },
     {
+        key: "autoLogForm",
+        label: "Raport automatyczny",
+        icon: <AutoAwesomeIcon fontSize="small" color="secondary" />,
+        component: <AutoLogForm />,
+    },
+    {
         key: "operationLog",
         label: "Czasy Pracy",
         icon: <AccessTimeIcon fontSize="small" color="primary" />,
-        component: <OperationLog entityName={'UserOperationLog'} endpoint={'/jira_issue_user_logs/operation_log/'}/>,
+        component: <OperationLog entityName={'UserOperationLog'} endpoint={'/jira_issue_user_logs/operation_log/'} />,
     },
     {
         key: "machineUsageLog",
         label: "Czasy Maszyn",
         icon: <PrecisionManufacturingIcon fontSize="small" color="primary" />,
-        component: <OperationLog entityName={'UserMachineUsageLog'} endpoint={'/jira_issue_user_logs/machine_usage_log/'}/>,
+        component: <OperationLog entityName={'UserMachineUsageLog'} endpoint={'/jira_issue_user_logs/machine_usage_log/'} />,
     },
     {
         key: "resourceUsageLog",
         label: "Użycie zasobów",
         icon: <InventoryIcon fontSize="small" color="primary" />,
-        component: <OperationLog entityName={'UserResourceUsageLog'} endpoint={'/jira_issue_user_logs/resource_usage_log/'}/>,
+        component: <OperationLog entityName={'UserResourceUsageLog'} endpoint={'/jira_issue_user_logs/resource_usage_log/'} />,
     },
     {
         key: "productionOutputLog",
         label: "Wydania produkcyjne",
         icon: <AssignmentTurnedInIcon fontSize="small" color="primary" />,
-        component: <OperationLog entityName={'UserProductionOutputLog'} endpoint={'/jira_issue_user_logs/production_output_log/'}/>,
+        component: <OperationLog entityName={'UserProductionOutputLog'} endpoint={'/jira_issue_user_logs/production_output_log/'} />,
     },
     {
         key: "workReport",
@@ -85,13 +94,13 @@ const NAV_ITEMS = [
     {
         key: "techstack",
         label: "Procesy użytkownika",
-        icon: <AccountTreeIcon fontSize="small" color="secondary"/>,
+        icon: <AccountTreeIcon fontSize="small" color="secondary" />,
         component: <UsersTechStack />,
     },
     {
         key: "pages",
         label: "Strony Użytkownika",
-        icon: <WebIcon fontSize="small" color="secondary"/>,
+        icon: <WebIcon fontSize="small" color="secondary" />,
         component: <UsersPagesStack />,
     },
     {

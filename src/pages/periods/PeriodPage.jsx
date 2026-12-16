@@ -2,6 +2,10 @@
 import React from 'react';
 import BaseEntityPage from '../../components/dashboard/BaseEntityPage';
 
+//Pages
+import PeriodDetails from './PeriodDetails';
+import PeriodEmployeesCosts from './PeriodEmployeesCosts';
+
 const PeriodPage = ({
   entityName,
   entity,
@@ -16,9 +20,19 @@ const PeriodPage = ({
   const { tab, setTab } = dashboard;
 
   // tu definicje tabsów i propsy dla subkomponentów
-  const tabs = [
-  
-    // itd...
+  const tabs = [  
+    {
+      key: 'details',
+      label: 'Edycja',
+      pageKey: 'period.details', // klucz z rejestru stron
+      component: <PeriodDetails id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
+    },
+    {
+      key: 'pec',
+      label: 'Koszty Pracowników',
+      pageKey: 'period.employees_costs', // klucz z rejestru stron
+      component: <PeriodEmployeesCosts id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
+    },
   ];
 
   return (
@@ -33,6 +47,7 @@ const PeriodPage = ({
       setTab={setTab}
       rwd={rwd}
       heightSpan={190}
+      headerFields={['description']}
     />
   );
 };

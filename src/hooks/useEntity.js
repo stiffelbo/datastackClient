@@ -26,7 +26,7 @@ export const EntitySyncMode = Object.freeze({
 });
 
 const defaultApiConfig = Object.freeze({
-    action: EntitySyncMode.NONE,
+    action: EntitySyncMode.CHANGES,
     create: EntitySyncMode.ONE,
     update: EntitySyncMode.ONE,
     updateField: EntitySyncMode.ONE,

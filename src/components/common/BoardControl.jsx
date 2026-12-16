@@ -35,15 +35,12 @@ const BoardControl = ({
     const [draft, setDraft] = useState('');
     const [saving, setSaving] = useState(false);
 
-    const boardItem = useMemo(() => {
-        return entity.rows.find(row =>
+    const boardItem = entity.rows.find(row =>
             row.reference === reference &&
             Number(row.reference_id) === Number(refId) &&
             (row.tab ?? null) === tab &&
-            row.type === 'favorite' &&
             Number(row.is_active) === 1
         ) ?? null;
-    }, [entity.rows, reference, refId, tab]);
 
     const isOnBoard = Boolean(boardItem);
     const priority = Boolean(Number(boardItem?.priority));
