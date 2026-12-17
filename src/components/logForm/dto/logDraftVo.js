@@ -4,7 +4,7 @@ import { materialLogDto } from "./materialLogDto";
 import { outputLogDto } from "./outputLogDto";
 
 import { normalizeTimeValue } from "../utils";
-import { safeArray, round2, round4, getTaskQuantity, getTaskQuantityGood, getTaskQuantityScrap, getTaskRemarks, getTaskIsRework, getTimeDuration, getTaskAllocations, roundToStepDown, allocateAmountByRatioWithStep, allocateAmountAcrossPeopleWithStep, allocateIntegerAcrossPeople, splitDurationByRatio, splitAmountByRatio, buildPreview, buildValidation, getOutputWorkDate, splitTimeSequentially, splitAmountPreservingTotal } from "./logDraftVoUtils";
+import { safeArray, round2, round4, getTaskQuantity, getTaskQuantityGood, getTaskQuantityScrap, getTaskRemarks, getTaskIsRework, getTaskProductionTaskId, getTimeDuration, getTaskAllocations, roundToStepDown, allocateAmountByRatioWithStep, allocateAmountAcrossPeopleWithStep, allocateIntegerAcrossPeople, splitDurationByRatio, splitAmountByRatio, buildPreview, buildValidation, getOutputWorkDate, splitTimeSequentially, splitAmountPreservingTotal } from "./logDraftVoUtils";
 import { splitProductionTimeSequentially, getProductionTaskAllocations, getGoodScrapRatios } from './productionAlocations';
 
 function uniqueErrors(errors = []) {
@@ -87,9 +87,9 @@ export function logDraftVo({
                         process: selectedProcess,
                         time: taskTime,
                         structureId: processesState.structureId,
-                        productionTaskId: null,
+                        productionTaskId: getTaskProductionTaskId(allocation.task),
                         remarks: getTaskRemarks(allocation.task),
-                        isRepair: isRework || getTaskIsRework(allocation.task),
+                        isRepair: getTaskIsRework(allocation.task),
                         qty: requiresQuantity
                             ? employeeAllocation?.allocatedInt ?? 0
                             : 1,
@@ -115,9 +115,9 @@ export function logDraftVo({
                         machine: selectedMachine,
                         time: taskMachineTime,
                         structureId: processesState.structureId,
-                        productionTaskId: null,
+                        productionTaskId: getTaskProductionTaskId(allocation.task),
                         isSetup: Boolean(selectedProcess?.is_setup),
-                        isRepair: isRework || getTaskIsRework(allocation.task),
+                        isRepair: getTaskIsRework(allocation.task),
                         remarks: getTaskRemarks(allocation.task),
                         usageQty: 0,
                     })
@@ -182,10 +182,9 @@ export function logDraftVo({
                         structureId:
                             processesState.structureId,
 
-                        productionTaskId: null,
+                        productionTaskId: getTaskProductionTaskId(task),
 
                         isRepair:
-                            isRework ||
                             getTaskIsRework(task),
 
                         isPlan: false,
@@ -451,7 +450,7 @@ export function logDraftVo({
                                 null,
 
                             structureId: processesState.structureId,
-                            productionTaskId: null,
+                            productionTaskId: getTaskProductionTaskId(task),
 
                             movementType: movement.movementType,
                             qty: employeeAllocation.allocatedAmount,

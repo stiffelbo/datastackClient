@@ -79,10 +79,9 @@ const LogForm = ({ initialTasks = [], onTaskAdd = () => { }, reference = REFEREN
         }
     }, [canUseMachineMode, reportMode]);
 
-    const processDefinitions = useMemo(
-        () => processesDto(user.processes),
-        [user.processes]
-    );
+    const processDefinitions = processesDto(user.processes);
+
+    const productionTasksProcesses = processDefinitions?.filter(p => p.is_task) || [];
 
     const processes = useProcesses({
         processes: processDefinitions,
@@ -103,8 +102,7 @@ const LogForm = ({ initialTasks = [], onTaskAdd = () => { }, reference = REFEREN
         isProduction = processes.data.selectedProcess.is_production;
     }
 
-    const tasks = useTasks({ requiresQuantity, requiresRemarks, requiresTasks, initialValues: { tasks: initialTasks }, reference });
-
+    const tasks = useTasks({ requiresQuantity, requiresRemarks, requiresTasks, initialValues: { tasks: initialTasks }, reference, productionTasksProcesses: productionTasksProcesses });
     const draft = logDraftVo({
         tasksState: tasks.state.tasks,
         brigadesState: brigade.state.brigades,

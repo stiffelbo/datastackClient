@@ -65,8 +65,6 @@ const ProcessForm = ({
                     value={processes.state.processId}
                     options={processes.options.processOptions}
                     onChange={processes.actions.handleProcessChange}
-                    isRework={processes.state.isRework}
-                    onReworkChange={processes.actions.handleReworkChange}
                 />
                 {renderStructureSelection()}
 

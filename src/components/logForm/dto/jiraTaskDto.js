@@ -41,13 +41,14 @@ export function mapJiraTaskResponseToDto(response) {
     status: raw.status ?? null,
     productGroup: raw.product_group ?? raw.productGroup ?? null,
     qtyToDo: raw.qty_to_do ?? raw.qtyToDo ?? null,
-
+    tasks: raw.tasks ?? [],
     report: raw.report ?? {
       quantity: null,
       quantityGood: null,
       quantityScrap: null,
-      dividerFactor : null,
+      dividerFactor : 1,
       is_rework: false,
+      productionTaskId: null,
       remarks: '',
       requiresQuantity: true,
       requiresRemarks: false,
@@ -62,37 +63,63 @@ export function getTaskIdentity(task) {
     return task?.jiraId ?? task?.id ?? task?.jiraKey ?? null;
 }
 
-export function mapProductOrderToDto(row) {
-    if (!row || typeof row !== 'object') return null;
+function assertProductionTasks({ tasks = [], productionTasksProcesses }) {
+    console.log("Dozwolone procesy:", productionTasksProcesses);
+    const processIds = new Set(
+        productionTasksProcesses
+            .map(p => Number(p?.id ?? p))
+            .filter(id => Number.isInteger(id) && id > 0)
+    );
 
+
+    return tasks.map(task => {
+        const processId = Number(task.process_id);
+        const canReport = processIds.has(processId);
+
+        console.log({
+            taskId: task.id,
+            processId,
+            canReport,
+        });
+
+        return {
+            ...task,
+            canReport,
+        };
+    });
+}
+
+export function mapProductOrderToDto({data, productionTasksProcesses = []}) {
+    if (!data || typeof data !== 'object') return null;
     return {
-        genId: row.genId ?? makeUid(),
+        genId: data.genId ?? makeUid(),
 
-        id: row.id ?? null,
-        productId: row.product_id ?? null,
-        realizationNo: row.realization_no ?? null,
+        id: data.id ?? null,
+        productId: data.product_id ?? null,
+        realizationNo: data.realization_no ?? null,
 
-        key: row.order_number ?? null,
-        name: row.design ?? row.label ?? null,
-        statusId: row.status_id ?? null,
-        productGroup: row.productType ?? null,
-        qtyToDo: row.qty_ordered ?? null,
+        key: data.order_number ?? null,
+        name: data.design ?? data.label ?? null,
+        statusId: data.status_id ?? null,
+        productGroup: data.productType ?? null,
+        qtyToDo: data.qty_ordered ?? null,
 
-        isActive: Boolean(Number(row.is_active)),
-        structureId: row.structure_id ?? null,
-        deadline: row.deadline ?? null,
-        contentCode: row.content_code ?? null,
+        isActive: Boolean(Number(data.is_active)),
+        structureId: data.structure_id ?? null,
+        deadline: data.deadline ?? null,
+        contentCode: data.content_code ?? null,
 
-        numismaticId: row.numismatic_id ?? null,
-        coinCode: row.coinCode ?? null,
-        profileUrl: row.profileUrl ?? null,
-
-        report: row.report ?? {
+        numismaticId: data.numismatic_id ?? null,
+        coinCode: data.coinCode ?? null,
+        profileUrl: data.profileUrl ?? null,
+        tasks: assertProductionTasks({tasks: data.tasks ?? [], productionTasksProcesses : productionTasksProcesses}),
+        report: data.report ?? {
             quantity: null,
             quantityGood: null,
             quantityScrap: null,
-            dividerFactor: null,
+            dividerFactor: 1,
             is_rework: false,
+            productionTaskId: null,
             remarks: '',
             requiresQuantity: true,
             requiresRemarks: false,

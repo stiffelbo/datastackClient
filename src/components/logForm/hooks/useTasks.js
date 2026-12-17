@@ -21,7 +21,7 @@ function getTaskKey(task) {
     );
 }
 
-function normalizeTask(task, reference = REFERENCES.JIRA) {
+function normalizeTask(task, reference = REFERENCES.JIRA, productionTasksProcesses = []) {
     if (!task || typeof task !== 'object') return null;
 
     if (Object.prototype.hasOwnProperty.call(task, 'report')) {
@@ -33,10 +33,10 @@ function normalizeTask(task, reference = REFERENCES.JIRA) {
 
     switch (reference) {
         case REFERENCES.JIRA:
-            return mapJiraTaskResponseToDto({ data: task });
+            return mapJiraTaskResponseToDto({ data: task, productionTasksProcesses: productionTasksProcesses });
 
         case REFERENCES.PRODUCT_ORDER:
-            return mapProductOrderToDto(task);
+            return mapProductOrderToDto({ data: task, productionTasksProcesses: productionTasksProcesses });
 
         default:
             return null;
@@ -83,10 +83,12 @@ function moveArrayItem(array, fromIndex, toIndex) {
     return next;
 }
 
-export default function useTasks({ onSubmit, initialValues = {}, requiresQuantity = true, requiresRemarks = false, requiresTasks = false, reference }) {
+export default function useTasks({ onSubmit, initialValues = {}, requiresQuantity = true, requiresRemarks = false, requiresTasks = false, reference, productionTasksProcesses }) {
+
+    console.log(productionTasksProcesses);
     const [tasks, setTasks] = useState(
         Array.isArray(initialValues.tasks)
-            ? initialValues.tasks.map(task => normalizeTask(task, reference)).filter(Boolean)
+            ? initialValues.tasks.map(task => normalizeTask(task, reference, productionTasksProcesses)).filter(Boolean)
             : []
     );
 
@@ -97,7 +99,7 @@ export default function useTasks({ onSubmit, initialValues = {}, requiresQuantit
     useEffect(() => {
         setTasks(
             Array.isArray(initialValues.tasks)
-                ? initialValues.tasks.map(task => normalizeTask(task, reference)).filter(Boolean)
+                ? initialValues.tasks.map(task => normalizeTask(task, reference, productionTasksProcesses)).filter(Boolean)
                 : []
         );
     }, [initialTasksKey, reference]);
@@ -128,7 +130,7 @@ export default function useTasks({ onSubmit, initialValues = {}, requiresQuantit
     function addTask(task) {
         if (!task || typeof task !== "object") return;
 
-        const normalized = normalizeTask(task, reference);
+        const normalized = normalizeTask(task, reference, productionTasksProcesses);
         if (!normalized) return;
 
         setTasks((prev) => [
@@ -208,6 +210,10 @@ export default function useTasks({ onSubmit, initialValues = {}, requiresQuantit
         updateTaskReport(taskOrId, { dividerFactor });
     }
 
+    function setTaskProductionTaskId(taskOrId, productionTaskId = null) {
+        updateTaskReport(taskOrId, { productionTaskId });
+    }
+
     function clearTasks() {
         setTasks([]);
     }
@@ -215,7 +221,9 @@ export default function useTasks({ onSubmit, initialValues = {}, requiresQuantit
     function replaceTasks(nextTasks) {
         setTasks(
             Array.isArray(nextTasks)
-                ? nextTasks.map(normalizeTask)
+                ? nextTasks
+                    .map(task => normalizeTask(task, reference, productionTasksProcesses))
+                    .filter(Boolean)
                 : []
         );
     }
@@ -310,6 +318,7 @@ export default function useTasks({ onSubmit, initialValues = {}, requiresQuantit
             setTaskRequiresQuantity,
             setTaskRequiresRemarks,
             setTaskDividerFactor,
+            setTaskProductionTaskId,
             moveTask,
             moveTaskUp,
             moveTaskDown,

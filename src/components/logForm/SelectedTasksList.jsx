@@ -2,13 +2,16 @@ import React, { useEffect } from "react";
 import {
     Box,
     Stack,
+    Switch,
     Typography,
     Alert,
     Fade,
     keyframes,
     TextField,
+    Tooltip
 } from "@mui/material";
-
+import { alpha } from "@mui/material/styles";
+import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import AssignmentTurnedInIcon from "@mui/icons-material/AssignmentTurnedIn";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 
@@ -16,6 +19,7 @@ import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import TaskInfo from "./TaskInfo";
 import InputNumber from "./InputNumber";
 import InputText from "./InputText";
+import ProductionTasksList from "./ProductionTasksList";
 
 import ProductOrderTaskInfo from "./ProductOrderTaskInfo";
 import { REFERENCES } from "./utils";
@@ -124,6 +128,8 @@ function renderTaskInputs(task, tasksHook, settings = {}) {
     const quantityScrap = task?.report?.quantityScrap ?? settings.qtyScrap?.initialValue ?? "";
     const dividerFactor = task?.report?.dividerFactor ?? settings.dividerFactor?.initialValue ?? "";
     const remarks = task?.report?.remarks ?? settings.remarks?.initialValue ?? "";
+    const productionTaskId = task?.report?.productionTaskId ?? null;
+    const isRework = task?.report?.is_rework ?? false;
 
     return (
         <Stack spacing={1.5}>
@@ -170,19 +176,103 @@ function renderTaskInputs(task, tasksHook, settings = {}) {
                     />
                 )}
                 {settings.dividerFactor?.show && (
-                    <InputNumber
-                        label={settings.dividerFactor.label}
-                        value={dividerFactor}
-                        required={settings.dividerFactor.required}
-                        disabled={settings.dividerFactor.disabled}
-                        min={0}
-                        step={0.01}
-                        onChange={(value) =>
-                            tasksHook.actions.setTaskDividerFactor(task, value)
+                    <Tooltip
+                        arrow
+                        placement="top"
+                        title={
+                            <Box>
+                                <Typography variant="subtitle2" sx={{ mb: 0.5 }}>
+                                    Podział czasu i materiału
+                                </Typography>
+
+                                <Typography variant="caption" component="div">
+                                    Współczynnik określa proporcję podziału
+                                    zaraportowanego czasu i zużytych materiałów
+                                    pomiędzy wybrane zadania.
+                                </Typography>
+
+                                <Typography
+                                    variant="caption"
+                                    component="div"
+                                    sx={{ mt: 1 }}
+                                >
+                                    • 1 : 1 — podział po 50%<br />
+                                    • 1 : 2 — podział 33% i 67%<br />
+                                    • 1 : 3 — podział 25% i 75%
+                                </Typography>
+                            </Box>
                         }
-                    />
+                    >
+                        <Box sx={{ flex: 1, minWidth: 120 }}>
+                            <InputNumber
+                                label={settings.dividerFactor.label}
+                                value={dividerFactor}
+                                required={settings.dividerFactor.required}
+                                disabled={settings.dividerFactor.disabled}
+                                min={0}
+                                step={0.01}
+                                onChange={(value) =>
+                                    tasksHook.actions.setTaskDividerFactor(task, value)
+                                }
+                            />
+                        </Box>
+                    </Tooltip>
                 )}
+                <Box
+                    onClick={() => tasksHook.actions.setTaskIsRework(task, !isRework)}
+                    sx={theme => ({
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 0.75,
+                        px: 1.25,
+                        flexShrink: 0,
+                        minHeight: 40,
+                        border: "1px solid",
+                        borderRadius: 1,
+                        borderColor: isRework ? "warning.main" : "divider",
+                        bgcolor: isRework
+                            ? alpha(theme.palette.warning.main, 0.08)
+                            : "transparent",
+                        color: isRework ? "warning.main" : "text.secondary",
+                        cursor: "pointer",
+                        userSelect: "none",
+                        transition: "all 150ms ease",
+                        "&:hover": {
+                            bgcolor: isRework
+                                ? alpha(theme.palette.warning.main, 0.14)
+                                : "action.hover",
+                        },
+                    })}
+                >
+                    <BuildOutlinedIcon sx={{ fontSize: 18 }} />
+
+                    <Typography
+                        variant="body2"
+                        fontWeight={isRework ? 600 : 400}
+                        sx={{ whiteSpace: "nowrap" }}
+                    >
+                        Poprawka
+                    </Typography>
+
+                    <Switch
+                        size="small"
+                        color="warning"
+                        checked={isRework}
+                        onClick={event => event.stopPropagation()}
+                        onChange={(_, checked) =>
+                            tasksHook.actions.setTaskIsRework(task, checked)
+                        }
+                        slotProps={{
+                            input: {
+                                "aria-label": "Raportowanie poprawki",
+                            },
+                        }}
+                    />
+                </Box>
             </Stack>
+
+
 
             {settings.remarks?.show && (
                 <InputText
@@ -228,6 +318,18 @@ function renderTaskItem(
                 isList={true}
             >
                 {renderTaskInputs(task, tasksHook, settings)}
+                <ProductionTasksList
+                    tasks={task?.tasks ?? []}
+                    selectedId={task?.report?.productionTaskId ?? null}
+                    onSelect={productionTask =>
+                        tasksHook.actions.setTaskProductionTaskId(
+                            task,
+                            Number(task.report?.productionTaskId) === Number(productionTask.id)
+                                ? null
+                                : productionTask.id
+                        )
+                    }
+                />
             </TaskComponent>
         </Box>
     );
@@ -259,7 +361,8 @@ export default function SelectedTasksList({
     settings = {},
     nonTaskRemarks = '',
     setNonTaskRemarks = null,
-    reference
+    reference,
+    processes
 }) {
     const taskItems = tasks?.state?.tasks ?? [];
     const requiresTasks = settings?.meta?.requiresTasks;

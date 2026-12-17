@@ -7,8 +7,6 @@ const ProcessSelector = ({
     value = "",
     options = [],
     onChange,
-    isRework = false,
-    onReworkChange,
     title = "Proces",
     label = "Wybierz czynność",
 }) => {
@@ -23,12 +21,6 @@ const ProcessSelector = ({
                     value={value}
                     label={label}
                     onChange={onChange}
-                />
-
-                <InputSwitch
-                    label="Poprawka?"
-                    value={isRework}
-                    onChange={onReworkChange}
                 />
             </Stack>
             

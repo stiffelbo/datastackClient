@@ -32,6 +32,10 @@ export function getTaskIsRework(task) {
     return Boolean(task?.report?.is_rework);
 }
 
+export function getTaskProductionTaskId(task) {
+    return task?.report?.productionTaskId ?? null;
+}
+
 export function getTimeDuration(time) {
     return Number(time?.duration || 0);
 }
