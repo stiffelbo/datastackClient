@@ -73,6 +73,8 @@ import ToolsTypes from './pages/toolsTypes/ToolsTypes';
 import Production from './pages/production/Production';
 import Board from './pages/board/Board';
 import Activity from './pages/activity/Activity';
+//REports
+import ReportGalwanizerniaUV from './pages/randomReports/ReportGalwanizerniaUV';
 
 const App = () => (
     <Routes>
@@ -89,6 +91,7 @@ const App = () => (
       >
         <Route index element={<Home />} />
                 
+        <Route path="report2026" element={<ReportGalwanizerniaUV />} />
         <Route path="ongoingproduction" element={<OnGoingProduction />} />
         <Route path="board" element={<Board />} />
         <Route path="activity" element={<Activity />} />

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import {
     Box,
@@ -6,6 +6,7 @@ import {
     ListItemButton,
     ListItemIcon,
     ListItemText,
+    LinearProgress, Alert,
     Paper,
     Stack,
     Tooltip,
@@ -26,6 +27,8 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 
 import LogForm from '../../components/logForm/LogForm';
 import OperationLog from "../../components/user/OperationalLog";
+
+import http from '../../http';
 
 const NAV_ITEMS = [
     {
@@ -67,10 +70,79 @@ const ProductOrderReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
     const height = rwd.height - 192;
 
     const [activeView, setActiveView] = useState("operationLog");
+    const [loading, setLoading] = useState(false);
+    const [tasks, setTasks] = useState([]);
+    const [loadedId, setLoadedId] = useState(null);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        setTasks([]);
+        setLoadedId(null);
+        setError(null);
+        setLoading(false);
+
+        if (!id) return;
+
+        const fetchTasks = async () => {
+            setLoading(true);
+
+            try {
+                const response = await http.get(
+                    `jira_issue_production_tasks/get.php?product_order_id=${id}`
+                );
+
+                if (cancelled) return;
+
+                setTasks(Array.isArray(response.data) ? response.data : []);
+                setLoadedId(id);
+            } catch (error) {
+                if (cancelled) return;
+
+                console.error("fetchTasks", error);
+                setError("Nie udało się pobrać zadań produkcyjnych.");
+            } finally {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        fetchTasks();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [id]);
+
+    const productOrder = {
+        ...row,
+        tasks: tasks,
+    };
 
     const renderComponent = () => {
-        if (activeView === 'logForm')
-            return <LogForm key={`product_order_${row.id}`} initialTasks={[row]} reference="product_order"/>
+        if (activeView === "logForm") {
+            if (!id) {
+                return <Alert severity="warning">Brak kontekstu zamówienia.</Alert>;
+            }
+
+            if (error) {
+                return <Alert severity="error">{error}</Alert>;
+            }
+
+            if (loading || loadedId !== id) {
+                return <LinearProgress />;
+            }
+
+            return (
+                <LogForm
+                    key={`product_order_${id}`}
+                    initialTasks={[productOrder]}
+                    reference="product_order"
+                />
+            );
+        }
         if (activeView === 'operationLog')
             return <OperationLog
                 entityName={'IssueOperationLog'}
@@ -219,7 +291,7 @@ const ProductOrderReports = ({ id = null, row = {}, rwd = defaultRwd }) => {
                         overflow: "auto",
                     }}
                 >
-         
+
                     {renderComponent()}
 
                 </Paper>
