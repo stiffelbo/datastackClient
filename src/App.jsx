@@ -14,6 +14,7 @@ import PagesAccess from './pages/pagesaccess/PagesAccess';
 import Employees from './pages/employees/Employees';
 import Structures from './pages/structures/Structures';
 import Periods from './pages/periods/Periods';
+import PeriodsEmployeesCosts from './pages/periodsEmployeesCosts/PeriodsEmployeesCosts';
 import Contractor from './pages/contractor/Contractor';
 import Processes from './pages/processes/Processes';
 import Tools from './pages/tools/Tools';
@@ -139,6 +140,7 @@ const App = () => (
         <Route path="periods/:id/:tab" element={<Periods />} />
         <Route path="periods/:id" element={<Periods />} />
         <Route path="periods" element={<Periods />} />
+        <Route path="pec" element={<PeriodsEmployeesCosts />} />
 
         <Route path="users/:id/:tab" element={<Users />} />
         <Route path="users/:id" element={<Users />} />

@@ -64,7 +64,6 @@ export function getTaskIdentity(task) {
 }
 
 function assertProductionTasks({ tasks = [], productionTasksProcesses }) {
-    console.log("Dozwolone procesy:", productionTasksProcesses);
     const processIds = new Set(
         productionTasksProcesses
             .map(p => Number(p?.id ?? p))

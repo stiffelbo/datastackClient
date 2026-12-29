@@ -85,7 +85,6 @@ function moveArrayItem(array, fromIndex, toIndex) {
 
 export default function useTasks({ onSubmit, initialValues = {}, requiresQuantity = true, requiresRemarks = false, requiresTasks = false, reference, productionTasksProcesses }) {
 
-    console.log(productionTasksProcesses);
     const [tasks, setTasks] = useState(
         Array.isArray(initialValues.tasks)
             ? initialValues.tasks.map(task => normalizeTask(task, reference, productionTasksProcesses)).filter(Boolean)

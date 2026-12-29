@@ -46,7 +46,7 @@ const PeriodPage = ({
       tab={tab}
       setTab={setTab}
       rwd={rwd}
-      heightSpan={190}
+      heightSpan={100}
       headerFields={['description']}
     />
   );
