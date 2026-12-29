@@ -1088,7 +1088,6 @@ export default function useEntity({
         fetchSchema,
         fetchRows,
         fetchChanges,
-
         // Metadane synchronizacji
         syncCursor: entityState.syncCursor,
         initialized: entityState.initialized,

@@ -3,6 +3,7 @@ import React from 'react';
 import BaseEntityPage from '../../components/dashboard/BaseEntityPage';
 
 //Pages
+import PecCalculationDetails from './PecCalculationsDetails';
 
 const PeriodsEmployeesCostsPage = ({
   entityName,
@@ -19,6 +20,12 @@ const PeriodsEmployeesCostsPage = ({
 
   // tu definicje tabsów i propsy dla subkomponentów
   const tabs = [
+    {
+      key: 'details',
+      label: 'Edycja',
+      pageKey: 'pec.calcdetails', // klucz z rejestru stron
+      component: <PecCalculationDetails id={id} row={row} entity={entity} rwd={rwd} dashboard={dashboard} />,
+    },
   ];
 
   return (

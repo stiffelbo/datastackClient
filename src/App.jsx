@@ -140,6 +140,9 @@ const App = () => (
         <Route path="periods/:id/:tab" element={<Periods />} />
         <Route path="periods/:id" element={<Periods />} />
         <Route path="periods" element={<Periods />} />
+
+        <Route path="pec/:id/:tab" element={<PeriodsEmployeesCosts />} />
+        <Route path="pec/:id" element={<PeriodsEmployeesCosts />} />
         <Route path="pec" element={<PeriodsEmployeesCosts />} />
 
         <Route path="users/:id/:tab" element={<Users />} />
