@@ -103,7 +103,7 @@ const PecProjects = ({ dto }) => (
                     <Stack direction="row" spacing={2} alignItems="center" mb={1}>
                         <Box sx={{ flex: 1, minWidth: 0 }}>
                             <Typography sx={{ fontSize: 11, fontWeight: 700, color: "primary.main" }}>
-                                {order.number}
+                                {order.id} - {order.number}
                             </Typography>
 
                             <Typography sx={{ fontSize: 12, fontWeight: 600 }}>

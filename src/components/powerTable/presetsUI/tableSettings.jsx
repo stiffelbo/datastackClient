@@ -116,8 +116,7 @@ const ColorField = ({
 };
 
 const TableSettings = ({ presets, columns }) => {
-    const fields = useMemo(() => {
-        return (columns?.columns || [])
+    const fields = (columns?.columns || [])
             .filter(col => !!col?.field)
             .map(col => ({
                 field: col.field,
@@ -125,7 +124,6 @@ const TableSettings = ({ presets, columns }) => {
                 type: col.type || '',
                 fieldGroup: col.fieldGroup || '',
             }));
-    }, [columns]);
 
     const current = useMemo(
         () => normalizeViewConfig(presets?.viewConfig || {}),

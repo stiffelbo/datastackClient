@@ -62,10 +62,7 @@ function usePresets({
   tableConfig = {},
 }) {
 
-  const defaults = useMemo(
-    () => ({ treeConfig, tableConfig }),
-    [treeConfig, tableConfig]
-  );
+  const defaults = { treeConfig, tableConfig };
 
   const [env, setEnv] = useState(() => {
     if (!enablePresets) {

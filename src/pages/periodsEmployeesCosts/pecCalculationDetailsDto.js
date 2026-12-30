@@ -89,7 +89,7 @@ export const createPecCalculationDetailsDto = row => {
     );
 
     const outsourcing = toNumber(row.hours_outsource);
-
+    console.log(details.orders);
     const orders = sortByHours(
         Object.entries(details.orders ?? {}).map(([key, order]) => ({
             key,

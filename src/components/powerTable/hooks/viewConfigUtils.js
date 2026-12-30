@@ -1,4 +1,9 @@
 // viewConfigUtils.js
+export const VIEWMODES = {
+    table: 'Tabela',
+    cards: 'Karty',
+    calendar: 'Kalendarz',
+};
 
 const toNum = (v) => {
     if (v === null || v === undefined || v === '') return undefined;
@@ -16,8 +21,8 @@ const toBoolDefault = (v, def = false) =>
     typeof v === 'boolean' ? v : def;
 
 const toPageSize = (v, def = 1000) => {
-  const n = toNum(v);
-  return [100, 200, 500, 1000, 2000].includes(n) ? n : def;
+    const n = toNum(v);
+    return [100, 200, 500, 1000, 2000].includes(n) ? n : def;
 };
 
 export const createViewConfig = ({
@@ -37,6 +42,8 @@ export const createViewConfig = ({
         idField: treeConfig?.idField ?? 'id',
         rootValue: treeConfig?.rootValue ?? null,
     },
+    mode: 'table',
+    modes: Object.keys(VIEWMODES),
 });
 
 export const normalizeViewConfig = (value = {}, defaults = {}) => {
@@ -49,6 +56,8 @@ export const normalizeViewConfig = (value = {}, defaults = {}) => {
             pageSize: toPageSize(value.table?.pageSize, base.table.pageSize),
         },
 
+        mode: base.modes.includes(value.mode) ? value.mode : base.mode,
+        modes: base.modes,
         tree: {
             enabled: toBoolDefault(value.tree?.enabled, base.tree.enabled),
             canDisable: toBoolDefault(value.tree?.canDisable, base.tree.canDisable),
